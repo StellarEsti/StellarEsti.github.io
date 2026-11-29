@@ -6,7 +6,7 @@
   const hover = matchMedia('(any-hover: hover)');
   const dialog = $('.demo-dialog');
   const player = $('video', dialog);
-  const feature = $('.feature-image');
+  const compare = $('.mode-switch', dialog);
   const film = $('.film-window');
   const strip = $('.film-sequence', film);
   const reelToggle = $('.reel-toggle');
@@ -127,26 +127,58 @@
     film.scrollBy({left: Number(button.dataset.step) * distance, behavior: reduced.matches ? 'instant' : 'smooth'});
   });
 
+  const figurePane = document.createElement('div');
+  figurePane.className = 'figure-pane';
+  figurePane.id = 'figure-pane';
+  figurePane.tabIndex = 0;
+  figurePane.setAttribute('role', 'region');
+  figurePane.setAttribute('aria-label', 'Research figure');
+  figurePane.hidden = true;
   const image = document.createElement('img');
-  image.hidden = true;
-  player.after(image);
+  figurePane.append(image);
+  player.after(figurePane);
+
+  const fullImage = $('.full-figure', dialog);
+  function sizeFigure(full) {
+    figurePane.classList.toggle('full-size', full);
+    fullImage.textContent = full ? 'Fit image' : 'Full-size image';
+    fullImage.setAttribute('aria-pressed', String(full));
+  }
+  fullImage.addEventListener('click', () => sizeFigure(!figurePane.classList.contains('full-size')));
+
+  function clearPlayer() {
+    player.pause();
+    player.onloadedmetadata = null;
+    player.preload = 'none';
+    if (player.hasAttribute('src')) {
+      player.removeAttribute('src');
+      player.load();
+    }
+  }
   function showDemo(link) {
     stopPreview();
+    clearPlayer();
     opener = link;
-    const thumb = $('img', link);
+    const thumb = $('img', link) || $('img', link.closest('.paper'));
     const isImage = link.hasAttribute('data-zoom');
     $('#dialog-title').textContent = link.dataset.title;
     $('.dialog-details p').textContent = link.dataset.description || '';
     const more = $('.project-page', dialog);
     more.hidden = !link.dataset.project;
     if (link.dataset.project) more.href = link.dataset.project;
+    fullImage.hidden = !isImage;
+    sizeFigure(false);
+    compare.hidden = !link.hasAttribute('data-comparison');
+    for (const button of $$('[data-mode]', compare)) {
+      button.setAttribute('aria-pressed', String(button.dataset.mode === 'radar'));
+    }
     player.hidden = isImage;
-    image.hidden = !isImage;
+    figurePane.hidden = !isImage;
     if (isImage) {
       image.src = link.href;
       image.alt = thumb.alt;
     } else {
-      player.poster = thumb.src;
+      player.poster = link.dataset.poster || thumb.src;
       player.src = link.href;
       player.muted = true;
     }
@@ -155,48 +187,48 @@
     if (!isImage) player.play().catch(() => {});
   }
   document.addEventListener('click', e => {
-    const link = e.target.closest('[data-demo], [data-zoom], [data-feature-play]');
+    const link = e.target.closest('[data-demo], [data-zoom]');
     if (!link || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !dialog.showModal) return;
     e.preventDefault();
-    showDemo(link.hasAttribute('data-feature-play') ? feature : link);
-    opener = link;
+    showDemo(link);
   });
-  $('.dialog-bar button').addEventListener('click', () => dialog.close());
+  $('.dialog-bar > button').addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', e => {
     if (e.target !== dialog) return;
     const r = dialog.getBoundingClientRect();
     if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dialog.close();
   });
   dialog.addEventListener('close', () => {
-    player.pause();
-    player.removeAttribute('src');
-    player.load();
+    // A previous close event may arrive after the next preview has opened.
+    if (dialog.open) return;
+    clearPlayer();
     image.removeAttribute('src');
-    opener?.focus({preventScroll: true});
+    if (document.activeElement === document.body) opener?.focus({preventScroll: true});
     refreshAnimation();
   });
 
   const views = {
-    radar: {image: 'assets/research/projects/rbmap-hero.webp', video: 'assets/research/projects/rbmap.mp4', title: 'Radar occupancy field', alt: 'RBMap’s radar occupancy field and the sensor trajectory in a hallway'},
-    lidar: {image: 'assets/research/rbmap-lidar.webp', video: 'assets/research/rbmap-lidar.mp4', title: 'LiDAR reference map', alt: 'LiDAR reference geometry and the sensor trajectory in the same hallway'}
+    radar: {image: 'assets/research/projects/rbmap-hero.webp', video: 'assets/research/projects/rbmap.mp4', alt: 'RBMap’s radar occupancy field and the sensor trajectory in a hallway'},
+    lidar: {image: 'assets/research/rbmap-lidar.webp', video: 'assets/research/rbmap-lidar.mp4', alt: 'LiDAR reference geometry and the sensor trajectory in the same hallway'}
   };
   for (const button of $$('[data-mode]')) button.addEventListener('click', () => {
-    const mode = button.dataset.mode;
-    const view = views[mode];
-    stopPreview();
-    for (const other of $$('[data-mode]')) other.setAttribute('aria-pressed', String(other === button));
-    const thumb = $('img', feature);
-    thumb.src = view.image;
-    thumb.alt = view.alt;
-    const video = $('video', feature);
-    video.removeAttribute('src');
-    video.load();
-    video.dataset.src = view.video;
-    feature.href = view.video;
-    feature.dataset.description = view.alt + '.';
-    feature.setAttribute('aria-label', 'Play ' + view.title);
-    $('[data-feature-play]').href = view.video;
-    $('#feature-caption').textContent = view.title;
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    const view = views[button.dataset.mode];
+    const time = player.currentTime;
+    const playing = !player.paused;
+    for (const other of $$('[data-mode]', compare)) {
+      other.setAttribute('aria-pressed', String(other === button));
+    }
+    player.onloadedmetadata = () => {
+      player.currentTime = Math.min(time, player.duration);
+      if (playing) player.play().catch(() => {});
+      player.onloadedmetadata = null;
+    };
+    player.preload = 'auto';
+    player.poster = view.image;
+    player.src = view.video;
+    player.load();
+    $('.dialog-details p').textContent = view.alt + '.';
   });
 
   const visibility = new IntersectionObserver(entries => {
@@ -207,8 +239,11 @@
   for (const link of $$('.paper-media')) {
     function placeZoom() {
       const box = link.getBoundingClientRect();
-      const extraHeight = box.height * 1.1;
-      const above = Math.max(0, box.top - $('.mast').offsetHeight - 8);
+      const scale = Math.max(1, Math.min(2.7, (innerWidth - box.left - 12) / box.width, (innerHeight - 20) / box.height));
+      link.style.setProperty('--zoom-scale', scale);
+      const extraHeight = box.height * (scale - 1);
+      if (!extraHeight) return;
+      const above = Math.max(0, box.top - 8);
       const below = Math.max(0, window.innerHeight - box.bottom - 8);
       const origin = Math.min(above, Math.max(extraHeight / 2, extraHeight - below));
       link.style.setProperty('--zoom-origin', (100 * origin / extraHeight) + '%');
@@ -236,21 +271,34 @@
     refreshAnimation();
   });
 
-  const menu = $('.menu-toggle');
-  const navigation = $('#navigation');
-  function toggleMenu(open) {
-    menu.setAttribute('aria-expanded', String(open));
-    menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-    navigation.classList.toggle('open', open);
+  const themeButton = $('.theme-toggle');
+  function setTheme(dark) {
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    const label = dark ? 'Switch to light theme' : 'Switch to dark theme';
+    themeButton.setAttribute('aria-label', label);
+    themeButton.title = label;
+    $('use', themeButton).setAttribute('href', dark ? '#i-moon' : '#i-sun');
+    $('meta[name="theme-color"]').content = dark ? '#000000' : '#ffffff';
   }
-  menu.addEventListener('click', () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true'));
-  navigation.addEventListener('click', () => toggleMenu(false));
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') { toggleMenu(false); menu.focus(); }
+  let savedTheme;
+  try { savedTheme = localStorage.getItem('research-theme'); } catch {}
+  setTheme(savedTheme === 'dark');
+  themeButton.addEventListener('click', () => {
+    setTheme(document.documentElement.dataset.theme !== 'dark');
+    try { localStorage.setItem('research-theme', document.documentElement.dataset.theme); } catch {}
   });
+
+  const navigation = $('#navigation');
   const navLinks = $$('a', navigation);
   function markLocation() {
-    const active = [...navLinks].reverse().find(link => $(link.hash).getBoundingClientRect().top <= window.innerHeight * .34) || navLinks[0];
+    let active = navLinks[0];
+    if (window.scrollY > 2) {
+      const threshold = Math.min(window.innerHeight * .22, 150);
+      for (const link of navLinks) {
+        if ($(link.hash).getBoundingClientRect().top <= threshold) active = link;
+      }
+      if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) active = navLinks[navLinks.length - 1];
+    }
     for (const link of navLinks) {
       if (link === active) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
