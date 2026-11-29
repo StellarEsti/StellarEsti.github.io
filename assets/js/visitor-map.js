@@ -2,19 +2,28 @@
   const map = document.querySelector('.visitor-map');
   if (!map) return;
 
+  const views = map.querySelector('.atlas-views');
+  const buttons = views.querySelectorAll('button');
   const image = map.querySelector('[data-visitor-image]');
-  const link = image.closest('a');
   const error = map.querySelector('[data-visitor-error]');
   const retry = map.querySelector('[data-visitor-retry]');
   let timeout;
 
+  views.hidden = false;
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      map.dataset.extent = button.dataset.extent;
+      buttons.forEach(choice => choice.setAttribute('aria-pressed', String(choice === button)));
+    });
+  });
+
   function finish(loaded) {
     clearTimeout(timeout);
     const returnFocus = loaded && document.activeElement === retry;
-    link.hidden = !loaded;
+    image.hidden = !loaded;
     error.hidden = loaded;
-    retry.disabled = false;
-    if (returnFocus) link.focus({preventScroll: true});
+    retry.removeAttribute('aria-disabled');
+    if (returnFocus) map.querySelector('.atlas-source').focus({preventScroll: true});
   }
 
   function startTimeout() {
@@ -25,7 +34,8 @@
   image.addEventListener('load', () => finish(image.naturalWidth > 1));
   image.addEventListener('error', () => finish(false));
   retry.addEventListener('click', () => {
-    retry.disabled = true;
+    if (retry.getAttribute('aria-disabled') === 'true') return;
+    retry.setAttribute('aria-disabled', 'true');
     startTimeout();
     const url = new URL(image.src);
     url.searchParams.set('retry', String(Date.now()));
