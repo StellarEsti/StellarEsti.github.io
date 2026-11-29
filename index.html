@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <meta name="author" content="Shengpeng Wang">
-  <meta name="description" content="Shengpeng Wang’s research on radar perception, inertial navigation, and spatial intelligence at HUST. Explore project films, publications, and research demos.">
+  <meta name="description" content="Shengpeng Wang’s research at HUST on embodied spatial perception, simulation and modeling for AI infrastructure, SLAM, Gaussian splatting, and world action models. Explore project films, publications, and research demos.">
   <meta property="og:title" content="Shengpeng Wang · Radar perception and spatial intelligence">
   <meta property="og:description" content="Research, project films, and publications from the MetaIoT group at HUST.">
   <meta property="og:image" content="https://shengpeng.wang/images/mee.jpg">
@@ -16,6 +16,7 @@
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/research.css">
   <script src="assets/js/research.js" defer></script>
+  <script src="assets/js/visitor-map.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#content">Skip to content</a>
@@ -49,8 +50,10 @@
       <a href="#projects">Projects</a>
       <a href="#-news">News</a>
       <a href="#-publications">Publications</a>
-      <a href="#manuscripts">Manuscripts</a>
+      <a href="#internships">Internships</a>
       <a href="#background">Background</a>
+      <a href="#-honors-and-awards">Honors</a>
+      <a href="#visitors">Visitor map</a>
     </nav>
     <div class="profile-foot"><small>© 2026 Shengpeng Wang</small>
       <button class="theme-toggle js-only" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"><svg><use href="#i-sun"/></svg></button>
@@ -60,7 +63,7 @@
     <section id="about-me" aria-labelledby="intro-title">
       <div class="section-head"><h2 id="intro-title">About Me</h2></div>
       <p>I’m a Ph.D. student in Information and Communication Engineering at <a target="_blank" rel="noopener" href="https://english.hust.edu.cn/">Huazhong University of Science and Technology</a>. I work with <a target="_blank" rel="noopener" href="https://metaiot.group/weiwang.html">Prof. Wei Wang</a> in the <a target="_blank" rel="noopener" href="https://metaiot.group/team/">MetaIoT group</a>.</p>
-      <p>My research focuses on how robots use radar and inertial measurements to map their surroundings and track motion. I’m also interested in SLAM, Gaussian splatting, and world action models. Before joining HUST, I earned my B.E. in Communication Engineering from Wuhan University of Technology.</p>
+      <p>My research focuses on <strong>embodied spatial perception</strong> and <strong>simulation and modeling for AI infrastructure</strong>. I work on SLAM, Gaussian splatting, and world action models, with a particular interest in how robots use radar and inertial measurements to recover motion and geometry. Before joining HUST, I earned my B.E. in Communication Engineering from Wuhan University of Technology.</p>
     </section>
     <section id="projects" class="projects" aria-labelledby="project-title">
       <div class="wrap">
@@ -121,9 +124,9 @@
               </span>
               <span class="film-copy"><strong>S³E</strong><small>Radar–inertial state estimation</small></span>
             </a>
-            <a class="film-card" href="assets/research/projects/rnp-icp.webp" data-zoom data-title="RNP-ICP" data-description="RNP-ICP’s accumulated 4D Radar Campus map colored by height, with the reference trajectory shown as a dashed line." aria-label="Enlarge map for RNP-ICP">
+            <a class="film-card" href="assets/research/projects/rnp-icp.webp" data-zoom data-title="RNP-ICP" data-description="RNP-ICP system diagram from radar-native point beliefs and spatial–Doppler likelihoods to responsibility-weighted registration." aria-label="Enlarge system diagram for RNP-ICP">
               <span class="media-frame">
-                <img src="assets/research/projects/rnp-icp.webp" width="1114" height="918" alt="RNP-ICP’s accumulated 4D Radar Campus map colored by height, with the reference trajectory shown as a dashed line" loading="lazy" decoding="async">
+                <img src="assets/research/projects/rnp-icp.webp" width="2579" height="764" alt="RNP-ICP system diagram from radar-native point beliefs and spatial–Doppler likelihoods to responsibility-weighted registration" loading="lazy" decoding="async">
 
                 <span class="film-play" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
               </span>
@@ -151,10 +154,42 @@
     <section id="-publications" class="publications" aria-labelledby="publications-title">
       <div class="section-head"><div><h2 id="publications-title">Publications</h2></div><a class="scholar-link" href="https://scholar.google.com/citations?user=HLQF7okAAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg><use href="#i-scholar"/></svg>Google Scholar</a></div>
       <div class="pub-list">
-        <article class="paper" id="paper-ravf">
-          <a class="paper-media media-frame" href="assets/research/papers/ravf.webp" data-zoom data-title="RaVF: Learning Radar Velocity Fields via Spatial-Doppler Guidance" data-description="RaVF’s static Doppler spectrum with a folded Doppler curve, alongside velocity arrows showing the estimated dynamic field" data-project="https://shengpeng.wang/RaVF/" aria-label="Enlarge figure for RaVF: Learning Radar Velocity Fields via Spatial-Doppler Guidance">
+        <article class="paper" id="paper-raforge">
+          <a class="paper-media media-frame" href="assets/research/papers/raforge.mp4" data-demo data-title="RaForge: Physics-Structured Prior-Modulated Diffusion for LiDAR-to-Radar Simulation" data-description="A simulated LIBERO tabletop task pairs camera and LiDAR views with the range–azimuth radar response as the sensor moves past a bowl and drawer." data-project="https://shengpeng.wang/raforge/" aria-label="Play demo for RaForge">
             <span class="paper-visual">
-              <img src="assets/research/papers/ravf.webp" width="1088" height="612" alt="RaVF’s static Doppler spectrum with a folded Doppler curve, alongside velocity arrows showing the estimated dynamic field" loading="lazy" decoding="async">
+              <img src="assets/research/papers/raforge.webp" width="768" height="432" alt="A bowl and drawer in a simulated tabletop scene, with aligned LiDAR geometry and a radar spectrum" loading="lazy" decoding="async">
+              <video muted playsinline loop preload="none" data-src="assets/research/papers/raforge.mp4" aria-hidden="true"></video>
+            </span>
+          </a>
+          <div class="paper-copy">
+            <h3><a target="_blank" rel="noopener" href="https://shengpeng.wang/raforge/">RaForge: Physics-Structured Prior-Modulated Diffusion for LiDAR-to-Radar Simulation</a></h3>
+            <div class="paper-links"><a target="_blank" rel="noopener" href="https://shengpeng.wang/raforge/">Project</a><a href="assets/research/papers/raforge.mp4" data-demo data-title="RaForge: Physics-Structured Prior-Modulated Diffusion for LiDAR-to-Radar Simulation" data-description="A bowl and drawer in a simulated tabletop scene, with aligned LiDAR geometry and a radar spectrum." data-project="https://shengpeng.wang/raforge/">Demo</a></div>
+            <p class="paper-summary">RaForge combines a physics-based prior with diffusion to generate radar range–azimuth spectra from LiDAR geometry.</p>
+            <p class="paper-authors"><strong>Shengpeng Wang</strong><sup title="Equal contribution">*</sup>, Chunshen Li<sup title="Equal contribution">*</sup>, Zitao Ye, Wei Wang</p>
+            <p class="paper-venue">AAAI · 2027 <span>Accepted</span><span>CCF A</span></p>
+          </div>
+        </article>
+
+        <article class="paper" id="paper-rnp-icp">
+          <a class="paper-media media-frame" href="assets/research/projects/rnp-icp.webp" data-zoom data-title="RNP-ICP: Probabilistic Doppler-Aware Point Cloud Registration under Anisotropic Radar Uncertainty" data-description="RNP-ICP registers sparse radar scans by modeling range–angle uncertainty and incorporating Doppler velocity into the alignment." aria-label="Enlarge system diagram for RNP-ICP">
+            <span class="paper-visual">
+              <img src="assets/research/projects/rnp-icp.webp" width="2579" height="764" alt="RNP-ICP system diagram from radar-native point beliefs and spatial–Doppler likelihoods to responsibility-weighted registration" loading="lazy" decoding="async">
+            </span>
+          </a>
+          <div class="paper-copy">
+            <h3>RNP-ICP: Probabilistic Doppler-Aware Point Cloud Registration under Anisotropic Radar Uncertainty</h3>
+            <div class="paper-links"><a href="assets/research/projects/rnp-icp.webp" data-zoom data-title="RNP-ICP: Probabilistic Doppler-Aware Point Cloud Registration under Anisotropic Radar Uncertainty" data-description="RNP-ICP system diagram from radar-native point beliefs and spatial–Doppler likelihoods to responsibility-weighted registration.">System diagram</a></div>
+            <p class="paper-summary">RNP-ICP registers sparse radar scans by modeling range–angle uncertainty and incorporating Doppler velocity into the alignment.</p>
+            <p class="paper-authors">Chunshen Li<sup title="Equal contribution">*</sup>, <strong>Shengpeng Wang</strong><sup title="Equal contribution">*</sup>, Wei Wang</p>
+            <p class="paper-venue">AAAI · 2027 <span>Accepted</span><span>CCF A</span></p>
+          </div>
+        </article>
+
+        <article class="paper" id="paper-ravf">
+          <a class="paper-media media-frame" href="assets/research/papers/ravf.mp4" data-demo data-title="RaVF: Learning Radar Velocity Fields via Spatial-Doppler Guidance" data-description="The red overlays show folded ego Doppler on the left and predicted occupancy in the center. Moving regions appear in green on the right. Each frame includes the predicted velocity." data-project="https://shengpeng.wang/RaVF/" aria-label="Play the full radar sequence for RaVF: Learning Radar Velocity Fields via Spatial-Doppler Guidance">
+            <span class="paper-visual">
+              <img src="assets/research/papers/ravf.webp" width="896" height="504" alt="RaVF’s folded ego-Doppler curve over the measured spectrum (left) and predicted moving regions in green (right)" loading="lazy" decoding="async">
+              <video muted loop playsinline preload="none" data-src="assets/research/papers/ravf-preview.mp4" aria-hidden="true"></video>
             </span>
           </a>
           <div class="paper-copy">
@@ -163,11 +198,12 @@
               <a target="_blank" rel="noopener" href="https://neurips.cc/virtual/2026/poster/152403">Conference</a>
               <a target="_blank" rel="noopener" href="https://openreview.net/pdf?id=TMUEPGI01F">Paper</a>
               <a target="_blank" rel="noopener" href="https://shengpeng.wang/RaVF/">Project</a>
+              <a href="assets/research/papers/ravf.mp4" data-demo data-title="RaVF · Radar velocity fields" data-description="The red overlays show folded ego Doppler on the left and predicted occupancy in the center. Moving regions appear in green on the right. Each frame includes the predicted velocity." data-project="https://shengpeng.wang/RaVF/">Full demo</a>
               <a href="images/RAVF_Poster_5120.png">Poster</a>
             </div>
             <p class="paper-summary">RaVF separates the radar’s own motion from moving objects to recover occupancy and a velocity field for the whole scene.</p>
             <p class="paper-authors"><strong>Shengpeng Wang</strong><sup title="Equal contribution">*</sup>, Lingzhen Li<sup title="Equal contribution">*</sup>, Chunshen Li, Fei Xiao, Wei Wang</p>
-            <p class="paper-venue">NeurIPS · 2026 <span>Poster</span></p>
+            <p class="paper-venue">NeurIPS · 2026 <span>Poster</span><span>CCF A</span></p>
           </div>
         </article>
 
@@ -186,15 +222,14 @@
             </div>
             <p class="paper-summary">As the sensor rig rotates, echoes shift across the radar spectrum. RadarCalib uses those shifts to align the radar and IMU without a calibration target.</p>
             <p class="paper-authors">Chunshen Li<sup title="Equal contribution">*</sup>, <strong>Shengpeng Wang</strong><sup title="Equal contribution">*</sup>, Zitao Ye, Wei Wang</p>
-            <p class="paper-venue">ECCV · 2026 <span>Poster</span></p>
+            <p class="paper-venue">ECCV · 2026 <span>Poster</span><span>CCF B</span></p>
           </div>
         </article>
 
         <article class="paper" id="paper-rauf">
-          <a class="paper-media media-frame" href="assets/research/papers/rauf.mp4" data-demo data-title="RaUF: Learning the Spatial Uncertainty Field of Radar" data-description="A radar return locates an object more precisely in range than in angle. RaUF learns this directional uncertainty and uses Doppler cues to suppress spurious reflections." data-project="https://shengpeng.wang/rauf/" aria-label="Play demo for RaUF: Learning the Spatial Uncertainty Field of Radar">
+          <a class="paper-media media-frame" href="assets/research/papers/rauf.webp" data-zoom data-title="RaUF: Learning the Spatial Uncertainty Field of Radar" data-description="RaUF system diagram showing Doppler-aware predictive enhancement, radar uncertainty estimation, and uncertainty-aware downstream tasks." data-project="https://shengpeng.wang/rauf/" aria-label="Enlarge system diagram for RaUF: Learning the Spatial Uncertainty Field of Radar">
             <span class="paper-visual">
-              <img src="assets/research/papers/rauf.webp" width="896" height="504" alt="Radar point clouds reconstructed by RaUF" loading="lazy" decoding="async">
-              <video muted loop playsinline preload="none" data-src="assets/research/papers/rauf.mp4" aria-hidden="true"></video>
+              <img src="assets/research/papers/rauf.webp" width="2428" height="1346" alt="RaUF system diagram showing Doppler-aware predictive enhancement, radar uncertainty estimation, and uncertainty-aware downstream tasks" loading="lazy" decoding="async">
             </span>
           </a>
           <div class="paper-copy">
@@ -202,12 +237,13 @@
             <div class="paper-links">
               <a target="_blank" rel="noopener" href="https://openaccess.thecvf.com/content/CVPR2026/html/Wang_RaUF_Learning_the_Spatial_Uncertainty_Field_of_Radar_CVPR_2026_paper.html">Paper</a>
               <a target="_blank" rel="noopener" href="https://shengpeng.wang/rauf/">Project</a>
+              <a href="assets/research/papers/rauf.mp4" data-demo data-title="RaUF · Radar reconstruction" data-description="RaUF radar reconstructions alongside the corresponding road scene." data-project="https://shengpeng.wang/rauf/">Demo</a>
               <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2603.01026">arXiv</a>
               <a target="_blank" rel="noopener" href="https://cvpr.thecvf.com/media/PosterPDFs/CVPR%202026/38102.png">Poster</a>
             </div>
             <p class="paper-summary">A radar return locates an object more precisely in range than in angle. RaUF learns this directional uncertainty and uses Doppler cues to suppress spurious reflections.</p>
             <p class="paper-authors"><strong>Shengpeng Wang</strong>, Kuangyu Wang, Wei Wang</p>
-            <p class="paper-venue">CVPR · 2026 <span>Highlight</span></p>
+            <p class="paper-venue">CVPR · 2026 <span>Highlight</span><span>CCF A</span></p>
           </div>
         </article>
 
@@ -229,7 +265,32 @@
             </div>
             <p class="paper-summary">RaLD learns a compact representation of LiDAR geometry, then uses raw radar spectra to guide a diffusion model that generates dense 3D point clouds.</p>
             <p class="paper-authors">Ruijie Zhang, Bixin Zeng, <strong>Shengpeng Wang</strong>, Fuhui Zhou, Wei Wang</p>
-            <p class="paper-venue">AAAI · 2026 <span>Oral</span></p>
+            <p class="paper-venue">AAAI · 2026 <span>Oral</span><span>CCF A</span></p>
+          </div>
+        </article>
+
+        <article class="paper" id="paper-lindiff">
+          <a class="paper-media media-frame" href="assets/research/papers/lora-denoising.webp" data-zoom data-title="LinDiff · Chirp detection" data-description="Chirp spectrograms and FFT peaks at three signal-to-noise ratios." aria-label="Enlarge signal detection results for LinDiff">
+            <span class="paper-visual">
+              <img src="assets/research/papers/lora-denoising.webp" width="960" height="540" alt="Chirp spectrograms and FFT peaks at three signal-to-noise ratios" loading="lazy" decoding="async">
+            </span>
+          </a>
+          <div class="paper-copy">
+            <h3>Diffusion-Based Denoising and Interference Mitigation for Large-Scale Concurrent Communications</h3>
+            <div class="paper-links"><a target="_blank" rel="noopener" href="https://www.jsjkx.com/CN/column/column1.shtml">Journal</a></div>
+            <p class="paper-summary">LinDiff uses diffusion to recover symbols from noisy and overlapping spread-spectrum transmissions.</p>
+            <p class="paper-authors">Linyu Peng, Tao Wang, Jiao Long, Ze Chen, <strong>Shengpeng Wang</strong>, Wei Wang</p>
+            <p class="paper-venue">Computer Science (<span lang="zh-CN" class="journal-name">计算机科学</span>) · 2026 <span>CCF B</span></p>
+          </div>
+        </article>
+
+        <article class="paper paper-text" id="paper-v2x-survey">
+          <div class="paper-copy">
+            <h3>A Workflow-Oriented Survey of V2X Cooperative Perception: From Information Prioritization to Perception Fusion</h3>
+            <div class="paper-links"><a target="_blank" rel="noopener" href="https://ieee-itss.org/pub/t-its/">Journal</a></div>
+            <p class="paper-summary">A survey of how connected vehicles decide which information to share and how they fuse it for cooperative perception.</p>
+            <p class="paper-authors">Chunshen Li, <strong>Shengpeng Wang</strong>, Jianhua He, Wei Wang</p>
+            <p class="paper-venue">IEEE Transactions on Intelligent Transportation Systems · 2026 <span>Accepted</span><span>CCF B</span></p>
           </div>
         </article>
 
@@ -249,7 +310,7 @@
             </div>
             <p class="paper-summary">S³E learns to identify stable landmarks in raw radar spectra and combines their Doppler velocities with inertial measurements to track sensor motion.</p>
             <p class="paper-authors"><strong>Shengpeng Wang</strong>, Yulong Xie, Qing Liao, Wei Wang</p>
-            <p class="paper-venue">ICCV · 2025 <span>Poster</span></p>
+            <p class="paper-venue">ICCV · 2025 <span>Poster</span><span>CCF A</span></p>
           </div>
         </article>
 
@@ -270,7 +331,7 @@
             </div>
             <p class="paper-summary">SDDiff models the link between the position of radar returns and their Doppler velocities to extract dense point clouds and estimate the sensor’s velocity together.</p>
             <p class="paper-authors"><strong>Shengpeng Wang</strong>, Xin Luo, Yulong Xie, Wei Wang</p>
-            <p class="paper-venue">IJCAI · 2025 <span>Oral</span></p>
+            <p class="paper-venue">IJCAI · 2025 <span>Oral</span><span>CCF A in 2025 · B in the 2026 list</span></p>
           </div>
         </article>
 
@@ -293,43 +354,25 @@
             </div>
             <p class="paper-summary">Each robot filters its radar returns to build a local map. The robots share these maps and jointly refine their trajectories and the geometry of the scene.</p>
             <p class="paper-authors">Wei Wang, <strong>Shengpeng Wang</strong>, Ruijie Zhang, Zhiqing Luo</p>
-            <p class="paper-venue">Chinese Journal on Internet of Things · 2024</p>
+            <p class="paper-venue">Chinese Journal on Internet of Things · 2024 · 8(3), 66–75 <span>Chinese Core Journal of Science and Technology</span><span>First student author</span></p>
           </div>
         </article>
         <p class="paper-note">* Equal contribution.</p>
       </div>
     </section>
-    <section id="manuscripts" aria-labelledby="manuscripts-title">
-      <div class="section-head"><h2 id="manuscripts-title">Manuscripts</h2></div>
-      <div class="pub-list">
-        <article class="paper" id="paper-raforge">
-          <a class="paper-media media-frame" href="assets/research/projects/raforge.mp4" data-demo data-title="RaForge: Physics-Structured Prior-Modulated Diffusion for LiDAR-to-Radar Range-Azimuth Spectrum Simulation" data-description="RaForge combines a physics-based prior with diffusion to generate radar range–azimuth spectra from LiDAR geometry." data-project="https://shengpeng.wang/raforge/" aria-label="Play demo for RaForge">
-            <span class="paper-visual">
-              <img src="assets/research/projects/raforge.webp" width="768" height="432" alt="A moving LiDAR point cloud in CARLA and the radar range–azimuth spectrum generated from it" loading="lazy" decoding="async">
-              <video muted playsinline loop preload="none" data-src="assets/research/projects/raforge.mp4" aria-hidden="true"></video>
-            </span>
-          </a>
-          <div class="paper-copy">
-            <h3><a target="_blank" rel="noopener" href="https://shengpeng.wang/raforge/">RaForge: Physics-Structured Prior-Modulated Diffusion for LiDAR-to-Radar Range-Azimuth Spectrum Simulation</a></h3>
-            <div class="paper-links"><a target="_blank" rel="noopener" href="https://shengpeng.wang/raforge/">Project</a><a href="assets/research/projects/raforge.mp4" data-demo data-title="RaForge: Physics-Structured Prior-Modulated Diffusion for LiDAR-to-Radar Range-Azimuth Spectrum Simulation" data-description="A moving LiDAR point cloud in CARLA and the radar range–azimuth spectrum generated from it." data-project="https://shengpeng.wang/raforge/">Demo</a></div>
-            <p class="paper-summary">RaForge combines a physics-based prior with diffusion to generate radar range–azimuth spectra from LiDAR geometry.</p>
-            <p class="paper-authors"><strong>Shengpeng Wang</strong>, Chunshen Li, Zitao Ye, Wei Wang</p>
-          </div>
+    <section id="internships" aria-labelledby="internships-title">
+      <div class="section-head"><h2 id="internships-title">Research internships</h2></div>
+      <div class="intern-list">
+        <article class="internship">
+          <div class="intern-heading"><h3>NIO</h3><time datetime="2026">2026</time></div>
+          <p class="intern-team">Shaoqing Ren’s team</p>
+          <p>Research on foundation models and world models.</p>
         </article>
-        <article class="paper" id="paper-rnp-icp">
-          <a class="paper-media media-frame" href="assets/research/projects/rnp-icp.webp" data-zoom data-title="RNP-ICP: Probabilistic Doppler-Aware Point Cloud Registration under Anisotropic Radar Uncertainty" data-description="RNP-ICP registers sparse radar scans by modeling range–angle uncertainty and incorporating Doppler velocity into the alignment." aria-label="Enlarge result for RNP-ICP">
-            <span class="paper-visual">
-              <img src="assets/research/projects/rnp-icp.webp" width="1114" height="918" alt="RNP-ICP’s accumulated 4D Radar Campus map colored by height, with the reference trajectory shown as a dashed line" loading="lazy" decoding="async">
-            </span>
-          </a>
-          <div class="paper-copy">
-            <h3>RNP-ICP: Probabilistic Doppler-Aware Point Cloud Registration under Anisotropic Radar Uncertainty</h3>
-            <div class="paper-links"><a href="assets/research/projects/rnp-icp.webp" data-zoom data-title="RNP-ICP: Probabilistic Doppler-Aware Point Cloud Registration under Anisotropic Radar Uncertainty" data-description="RNP-ICP’s accumulated 4D Radar Campus map colored by height, with the reference trajectory shown as a dashed line.">Result figure</a></div>
-            <p class="paper-summary">RNP-ICP registers sparse radar scans by modeling range–angle uncertainty and incorporating Doppler velocity into the alignment.</p>
-            <p class="paper-authors"><strong>Shengpeng Wang</strong><sup title="Equal contribution">*</sup>, Chunshen Li<sup title="Equal contribution">*</sup>, Wei Wang</p>
-          </div>
+        <article class="internship">
+          <div class="intern-heading"><h3>Huawei</h3><time datetime="2026">2026</time></div>
+          <p class="intern-team">Intelligent Automotive Solutions BU · AI Model Development Department</p>
+          <p>Research on vision–language–action (VLA) models.</p>
         </article>
-        <p class="paper-note">* Equal contribution.</p>
       </div>
     </section>
     <section id="background" class="background" aria-labelledby="background-title">
@@ -340,23 +383,170 @@
             <section id="-educations"><h3>Education</h3>
               <div class="education-row"><time>2022 – Present</time><div><strong>Huazhong University of Science and Technology</strong><p>Ph.D. student in Information and Communication Engineering</p></div></div>
               <div class="education-row"><time>2018 – 2022</time><div><strong>Wuhan University of Technology</strong><p>B.E. in Communication Engineering</p></div></div>
+              <dl class="undergrad-stats" aria-label="Undergraduate academic record">
+                <div><dt>Undergraduate GPA</dt><dd>4.312 <small>/ 5</small></dd></div>
+                <div><dt>Class rank</dt><dd>5 <small>/ 227 · top 2.20%</small></dd></div>
+                <div><dt>Graduate recommendation bonus points <span>(Category B)</span></dt><dd>2nd <small>university-wide</small></dd></div>
+              </dl>
+              <details class="coursework"><summary>Core quantitative coursework</summary>
+                <table><thead><tr><th scope="col">Course</th><th scope="col">Score / 100</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">Fundamentals of C Programming</th><td>98.2</td></tr>
+                    <tr><th scope="row">Advanced Mathematics A (I)</th><td>98.6</td></tr>
+                    <tr><th scope="row">Advanced Mathematics A (II)</th><td>98.6</td></tr>
+                    <tr><th scope="row">University Physics A (I)</th><td>100</td></tr>
+                    <tr><th scope="row">University Physics A (II)</th><td>93</td></tr>
+                    <tr><th scope="row">Linear Algebra</th><td>97.9</td></tr>
+                    <tr><th scope="row">Complex Variables and Integral Transforms</th><td>100</td></tr>
+                    <tr><th scope="row">Probability and Mathematical Statistics</th><td>97.8</td></tr>
+                    <tr><th scope="row">Matrix Theory</th><td>96</td></tr>
+                  </tbody>
+                </table>
+              </details>
             </section>
             <section id="-academic-service"><h3>Academic service</h3>
-              <p>I review for CVPR, ICCV, ICML, NeurIPS, IJCAI, AAAI, ICRA, RA-L, and TMC. My review areas include spatial intelligence, multimodal sensing, localization, and reconstruction.</p>
+              <p>I review for ICLR, NeurIPS, ICML, CVPR, ICCV, IJCAI, AAAI, ICRA, RA-L, and TMC. My review areas include spatial intelligence, multimodal sensing, localization, and reconstruction.</p>
               <p>I volunteered at IJCAI 2025. Invited academic activities include the Ali Star Academic Seminar on Foundation and Multimodal Models and research presentations at ZANQI Technology and ArtInHCI 2026.</p>
-            </section>
-          </div>
-          <div class="background-column">
-            <section id="-honors-and-awards"><h3>Honors &amp; awards</h3>
-              <ul class="timeline awards"><li><time>2025</time><span>Huawei Scholarship, HUST</span></li><li><time>2022–25</time><span>Ph.D. scholarships</span></li><li><time>2022</time><span>Second Prize, Huawei Cup Chinese Graduate Mathematical Modeling Competition</span></li><li><time>2022</time><span>First Prize, National College Student Mathematics Competition</span></li><li><time>2021</time><span>Finalist, Mathematical Contest in Modeling</span></li><li><time>2020</time><span>First Prize, Higher Education Society Cup National College Student Mathematical Modeling Competition</span></li></ul>
             </section>
           </div>
         </div>
       </div>
     </section>
-    <footer class="end-notes"><details class="visitor-map"><summary>Visitor map</summary>
-        <iframe title="ClustrMaps visitor map" width="300" height="195" data-src="assets/visitor-map.html"></iframe>
-      </details></footer>
+    <section id="-honors-and-awards" class="honors" aria-labelledby="honors-title">
+      <div class="section-head"><h2 id="honors-title">Honors &amp; awards</h2></div>
+      <div class="award-group">
+        <h3>Academic honors &amp; scholarships</h3>
+        <ol class="award-timeline">
+          <li class="award-year">
+            <span class="award-date">2026–2027</span>
+            <ul class="award-items">
+              <li title="博士研究生国家奖学金"><strong>National Scholarship for Doctoral Students</strong></li>
+              <li title="研究生二等博士学业奖">Second-Class Doctoral Academic Scholarship</li>
+            </ul>
+          </li>
+          <li class="award-year">
+            <span class="award-date">2026</span>
+            <ul class="award-items">
+              <li title="NeurIPS Top Reviewer"><strong>NeurIPS Top Reviewer</strong></li>
+            </ul>
+          </li>
+          <li class="award-year">
+            <span class="award-date">2025–2026</span>
+            <ul class="award-items">
+              <li title="华为奖学金"><strong>Huawei Scholarship</strong></li>
+              <li title="研究生三等博士学业奖">Third-Class Doctoral Academic Scholarship</li>
+            </ul>
+          </li>
+        </ol>
+        <details class="award-archive"><summary>Earlier academic honors · 2018–2025</summary>
+        <ol class="award-timeline">
+          <li class="award-year">
+            <span class="award-date">2024–2025</span>
+            <ul class="award-items">
+              <li title="校三好研究生">Outstanding Graduate Student, HUST</li>
+              <li title="研究生三等博士学业奖">Third-Class Doctoral Academic Scholarship</li>
+            </ul>
+          </li>
+          <li class="award-year">
+            <span class="award-date">2023–2024</span>
+            <ul class="award-items">
+              <li title="科技创新奖学金">Science and Technology Innovation Scholarship</li>
+              <li title="研究生一等博士学业奖">First-Class Doctoral Academic Scholarship</li>
+            </ul>
+          </li>
+          <li class="award-year">
+            <span class="award-date">2022–2023</span>
+            <ul class="award-items">
+              <li title="研究生一等博士学业奖">First-Class Doctoral Academic Scholarship</li>
+            </ul>
+          </li>
+          <li class="award-year">
+            <span class="award-date">2021–2022</span>
+            <ul class="award-items">
+              <li title="国家励志奖学金">National Encouragement Scholarship</li>
+            </ul>
+          </li>
+          <li class="award-year">
+            <span class="award-date">2020–2021</span>
+            <ul class="award-items">
+              <li title="国家励志奖学金">National Encouragement Scholarship</li>
+              <li title="校三好学生">Outstanding Undergraduate Student</li>
+            </ul>
+          </li>
+          <li class="award-year">
+            <span class="award-date">2019–2020</span>
+            <ul class="award-items">
+              <li title="校三好学生">Outstanding Undergraduate Student</li>
+              <li title="国家励志奖学金">National Encouragement Scholarship</li>
+            </ul>
+          </li>
+          <li class="award-year">
+            <span class="award-date">2018–2019</span>
+            <ul class="award-items">
+              <li title="校三好学生">Outstanding Undergraduate Student</li>
+              <li title="拓扑NVH奖学金">Tuopu NVH Scholarship</li>
+            </ul>
+          </li>
+        </ol>
+        </details>
+      </div>
+      <div class="award-group">
+        <h3>Competition awards</h3>
+        <ol class="award-timeline">
+          <li class="award-year">
+            <span class="award-date">2023</span>
+            <ul class="award-items">
+              <li title="第十三届全国大学生数学竞赛决赛一等奖（全国个人排名第14名，省队第一名）"><strong>National First Prize, 13th Chinese Mathematics Competitions, Final</strong><small>Ranked 14th nationwide and 1st on the provincial team.</small></li>
+              <li title="第十九届华为杯研究生数学建模竞赛国家二等奖"><strong>National Second Prize, 19th Huawei Cup China Graduate Mathematical Contest in Modeling</strong></li>
+            </ul>
+          </li>
+          <li class="award-year">
+            <span class="award-date">2021</span>
+            <ul class="award-items">
+              <li title="美国大学生数学建模竞赛Finalist Award（特等奖提名）"><strong>Finalist, Mathematical Contest in Modeling (MCM)</strong><small>Outstanding Winner nomination.</small></li>
+              <li title="第十二届全国大学生数学建模竞赛决赛二等奖">Second Prize, 12th National College Student Mathematical Modeling Competition, Final</li>
+              <li title="第十三届全国大学生数学竞赛初赛一等奖">First Prize, 13th Chinese Mathematics Competitions, Preliminary Round</li>
+              <li title="第十届湖北省数学竞赛一等奖">First Prize, 10th Hubei Provincial Mathematics Competition</li>
+            </ul>
+          </li>
+        </ol>
+        <details class="award-archive"><summary>Earlier competition awards · 2019–2020</summary>
+        <ol class="award-timeline">
+          <li class="award-year">
+            <span class="award-date">2020</span>
+            <ul class="award-items">
+              <li title="高教杯全国大学生数学建模竞赛国家二等奖（赛题全省排名第二）"><strong>National Second Prize, Higher Education Press Cup China Undergraduate Mathematical Contest in Modeling</strong><small>Ranked 2nd in the province for the selected problem.</small></li>
+              <li title="第十二届全国大学生数学竞赛初赛一等奖">First Prize, 12th Chinese Mathematics Competitions, Preliminary Round</li>
+              <li title="第九届湖北省数学竞赛一等奖">First Prize, 9th Hubei Provincial Mathematics Competition</li>
+              <li title="“认证杯”全国大学生数学建模竞赛国家二等奖">National Second Prize, Certification Cup Mathematical Contest in Modeling</li>
+              <li title="第十七届五一杯全国大学生数学建模国家二等奖">National Second Prize, 17th May Day Cup Mathematical Contest in Modeling</li>
+              <li title="第十届MathorCup高校数学建模挑战赛国家三等奖">National Third Prize, 10th MathorCup Mathematical Modeling Challenge</li>
+              <li title="“亚太杯”数学建模竞赛三等奖">Third Prize, Asia-Pacific Mathematical Contest in Modeling</li>
+            </ul>
+          </li>
+          <li class="award-year">
+            <span class="award-date">2019</span>
+            <ul class="award-items">
+              <li title="第十一届全国大学生数学竞赛初赛一等奖">First Prize, 11th Chinese Mathematics Competitions, Preliminary Round</li>
+              <li title="第八届湖北省数学竞赛一等奖">First Prize, 8th Hubei Provincial Mathematics Competition</li>
+            </ul>
+          </li>
+        </ol>
+        </details>
+      </div>
+    </section>
+    <footer class="end-notes">
+      <section id="visitors" class="visitor-map" aria-labelledby="visitor-title">
+        <div class="section-head">
+          <h2 id="visitor-title">Visitor map</h2>
+          <a href="https://mapmyvisitors.com/web/1c0wx" target="_blank" rel="noopener">Visitor statistics</a>
+        </div>
+        <a class="visitor-image-link" href="https://mapmyvisitors.com/web/1c0wx" target="_blank" rel="noopener" aria-label="View the visitor statistics for shengpeng.wang">
+          <img data-visitor-image src="https://mapmyvisitors.com/map.png?d=5uj-68MP2tUEXdxqUMdQf5fQQY_Q4iqXJkH2U5eVhqw&amp;w=520&amp;t=tt&amp;co=ffffff&amp;cl=cfcac8&amp;cmn=9d3b39&amp;ct=403b3b" width="520" height="267" alt="World map of visitor locations and page views for shengpeng.wang" decoding="async">
+        </a>
+        <p data-visitor-error role="status" hidden>The visitor map couldn’t load. <button type="button" data-visitor-retry>Try again</button></p>
+      </section>
+    </footer>
   </main>
   </div>
   <dialog class="demo-dialog" aria-labelledby="dialog-title">

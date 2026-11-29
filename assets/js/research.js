@@ -307,9 +307,4 @@
   markLocation();
   window.addEventListener('scroll', markLocation, {passive: true});
 
-  const visitors = $('.visitor-map');
-  visitors.addEventListener('toggle', () => {
-    const frame = $('iframe', visitors);
-    if (visitors.open && !frame.hasAttribute('src')) frame.src = frame.dataset.src;
-  });
 })();
