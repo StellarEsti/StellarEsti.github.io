@@ -23,6 +23,14 @@
   let remainder = 0;
   document.documentElement.classList.add('enhanced');
 
+  const galleries = new Map();
+  const zoomMedia = matchMedia('(hover:hover) and (min-width:721px) and (prefers-reduced-motion:no-preference)');
+  let enlarged;
+  function dismissZoom() {
+    if (enlarged) enlarged.removeAttribute('data-enlarged');
+    enlarged = undefined;
+  }
+
   function stopPreview() {
     if (!observedFrame) return;
     $('video', observedFrame).pause();
@@ -127,6 +135,94 @@
     film.scrollBy({left: Number(button.dataset.step) * distance, behavior: reduced.matches ? 'instant' : 'smooth'});
   });
 
+  function pagination(controls, step) {
+    const bar = $('#media-pagination').content.firstElementChild.cloneNode(true);
+    for (const button of $$('button', bar)) {
+      button.setAttribute('aria-controls', controls);
+      button.addEventListener('click', () => step(Number(button.dataset.mediaStep)));
+    }
+    return bar;
+  }
+
+  for (const gallery of $$('.paper-gallery')) {
+    const track = $('.gallery-track', gallery);
+    const slides = $$('.paper-media', track);
+    if (slides.length < 2) continue;
+    const bar = pagination(track.id, delta => select((requested ?? current) + delta));
+    const counter = $('.media-counter', bar);
+    let current = 0;
+    let requested;
+    let drag;
+    let suppressClick = false;
+    gallery.append(bar);
+
+    function indicate(index) {
+      current = index;
+      counter.textContent = (index + 1) + ' / ' + slides.length;
+      slides.forEach((slide, i) => { slide.tabIndex = i === index ? 0 : -1; });
+    }
+    function select(index, instant = false) {
+      requested = (index + slides.length) % slides.length;
+      const slide = slides[requested];
+      dismissZoom();
+      if (track.contains(observedFrame)) stopPreview();
+      track.scrollTo({left: slide.parentElement.offsetLeft, behavior: instant || reduced.matches ? 'instant' : 'smooth'});
+      if (track.contains(document.activeElement)) slide.focus({preventScroll: true});
+    }
+    function stepFromKey(event) {
+      const index = {ArrowLeft: (requested ?? current) - 1, ArrowRight: (requested ?? current) + 1, Home: 0, End: slides.length - 1}[event.key];
+      if (index === undefined || event.altKey || event.metaKey || event.ctrlKey) return;
+      event.preventDefault();
+      select(index);
+    }
+    gallery.addEventListener('keydown', stepFromKey);
+    track.addEventListener('scroll', () => {
+      dismissZoom();
+      if (track.contains(observedFrame)) stopPreview();
+      const index = Math.min(slides.length - 1, Math.max(0, Math.round(track.scrollLeft / track.clientWidth)));
+      if (index !== current) indicate(index);
+      if (index === requested && Math.abs(slides[index].parentElement.offsetLeft - track.scrollLeft) < 2) requested = undefined;
+    }, {passive: true});
+    track.addEventListener('wheel', () => { requested = undefined; }, {passive: true});
+    track.addEventListener('dragstart', event => event.preventDefault());
+    track.addEventListener('pointerdown', event => {
+      requested = undefined;
+      suppressClick = false;
+      if (event.pointerType === 'mouse' && event.button === 0) {
+        drag = {id: event.pointerId, x: event.clientX, left: track.scrollLeft, index: current};
+      }
+    });
+    track.addEventListener('pointermove', event => {
+      if (!drag || event.pointerId !== drag.id || !event.buttons) return;
+      const distance = drag.x - event.clientX;
+      if (!suppressClick && Math.abs(distance) < 6) return;
+      if (!suppressClick) {
+        dismissZoom();
+        track.setPointerCapture(event.pointerId);
+        track.classList.add('is-dragging');
+        suppressClick = true;
+      }
+      track.scrollLeft = drag.left + distance;
+    });
+    function endDrag(event) {
+      if (!drag || event.pointerId !== drag.id) return;
+      const start = drag;
+      drag = undefined;
+      if (!suppressClick) return;
+      const distance = start.x - event.clientX;
+      const delta = event.type === 'pointerup' && Math.abs(distance) > Math.min(40, track.clientWidth * .14) ? Math.sign(distance) : 0;
+      track.classList.remove('is-dragging');
+      select(Math.max(0, Math.min(slides.length - 1, start.index + delta)));
+    }
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
+    track.addEventListener('click', event => {
+      if (suppressClick && event.detail) event.preventDefault();
+    }, true);
+    indicate(0);
+    galleries.set(gallery, {slides, select});
+  }
+
   const figurePane = document.createElement('div');
   figurePane.className = 'figure-pane';
   figurePane.id = 'figure-pane';
@@ -155,11 +251,30 @@
       player.load();
     }
   }
+  let activeGallery;
+  let activeIndex;
+  const dialogPaging = pagination(dialog.id, stepDialog);
+  $('.dialog-links', dialog).prepend(dialogPaging);
+  function stepDialog(delta) {
+    if (!activeGallery) return;
+    const index = (activeIndex + delta + activeGallery.slides.length) % activeGallery.slides.length;
+    showDemo(activeGallery.slides[index]);
+  }
   function showDemo(link) {
+    dismissZoom();
     stopPreview();
     clearPlayer();
     opener = link;
-    const thumb = $('img', link) || $('img', link.closest('.paper'));
+    const paper = link.closest('.paper');
+    activeGallery = paper && galleries.get($('.paper-gallery', paper));
+    activeIndex = activeGallery?.slides.findIndex(slide => slide.href === link.href) ?? -1;
+    if (activeIndex < 0) activeGallery = undefined;
+    dialogPaging.hidden = !activeGallery;
+    if (activeGallery) {
+      $('.media-counter', dialogPaging).textContent = (activeIndex + 1) + ' / ' + activeGallery.slides.length;
+      activeGallery.select(activeIndex, true);
+    }
+    const thumb = $('img', link) || (activeGallery && $('img', activeGallery.slides[activeIndex])) || (paper && $('img', paper));
     const isImage = link.hasAttribute('data-zoom');
     $('#dialog-title').textContent = link.dataset.title;
     $('.dialog-details p').textContent = link.dataset.description || '';
@@ -176,13 +291,13 @@
     figurePane.hidden = !isImage;
     if (isImage) {
       image.src = link.href;
-      image.alt = thumb.alt;
+      image.alt = thumb?.alt || link.dataset.title;
     } else {
-      player.poster = link.dataset.poster || thumb.src;
+      player.poster = link.dataset.poster || thumb?.src || '';
       player.src = link.href;
       player.muted = true;
     }
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
     refreshAnimation();
     if (!isImage) player.play().catch(() => {});
   }
@@ -193,6 +308,29 @@
     showDemo(link);
   });
   $('.dialog-bar > button').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('keydown', event => {
+    if (!activeGallery || figurePane.classList.contains('full-size') || event.target === player || event.target.closest('.mode-switch')) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    stepDialog(event.key === 'ArrowRight' ? 1 : -1);
+  });
+  let touchStart;
+  dialog.addEventListener('touchstart', event => {
+    touchStart = null;
+    if (!activeGallery || event.touches.length !== 1) return;
+    const touch = event.touches[0];
+    const fitFigure = figurePane.contains(event.target) && !figurePane.classList.contains('full-size');
+    const videoSurface = event.target === player && touch.clientY < player.getBoundingClientRect().bottom - 54;
+    if (fitFigure || videoSurface) touchStart = touch;
+  }, {passive: true});
+  dialog.addEventListener('touchcancel', () => { touchStart = null; });
+  dialog.addEventListener('touchend', event => {
+    if (!touchStart || event.touches.length) return;
+    const dx = event.changedTouches[0].clientX - touchStart.clientX;
+    const dy = event.changedTouches[0].clientY - touchStart.clientY;
+    touchStart = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > 1.4 * Math.abs(dy)) stepDialog(dx < 0 ? 1 : -1);
+  }, {passive: true});
   dialog.addEventListener('click', e => {
     if (e.target !== dialog) return;
     const r = dialog.getBoundingClientRect();
@@ -203,7 +341,8 @@
     if (dialog.open) return;
     clearPlayer();
     image.removeAttribute('src');
-    if (document.activeElement === document.body) opener?.focus({preventScroll: true});
+    if (activeGallery || document.activeElement === document.body) opener?.focus({preventScroll: true});
+    activeGallery = undefined;
     refreshAnimation();
   });
 
@@ -238,19 +377,28 @@
   });
   for (const link of $$('.paper-media')) {
     function placeZoom() {
+      if (!zoomMedia.matches || dialog.open || link.closest('.is-dragging') || link.tabIndex === -1) return;
+      dismissZoom();
       const box = link.getBoundingClientRect();
-      const scale = Math.max(1, Math.min(2.7, (innerWidth - box.left - 12) / box.width, (innerHeight - 20) / box.height));
-      link.style.setProperty('--zoom-scale', scale);
-      const extraHeight = box.height * (scale - 1);
-      if (!extraHeight) return;
-      const above = Math.max(0, box.top - 8);
-      const below = Math.max(0, window.innerHeight - box.bottom - 8);
-      const origin = Math.min(above, Math.max(extraHeight / 2, extraHeight - below));
-      link.style.setProperty('--zoom-origin', (100 * origin / extraHeight) + '%');
+      const poster = $('img', link);
+      const ratio = Number(poster.getAttribute('width')) / Number(poster.getAttribute('height'));
+      const width = Math.min(box.width * 2.7, innerWidth - box.left - 12, (innerHeight - 20) * ratio);
+      if (width <= box.width) return;
+      const height = width / ratio;
+      const top = Math.max(8, Math.min(innerHeight - height - 8, box.top + (box.height - height) / 2));
+      enlarged = link;
+      link.dataset.enlarged = '';
+      link.style.setProperty('--peek-x', box.left + 'px');
+      link.style.setProperty('--peek-y', top + 'px');
+      link.style.setProperty('--peek-w', width + 'px');
+      link.style.setProperty('--peek-h', height + 'px');
     }
-    link.addEventListener('pointerenter', placeZoom);
-    link.addEventListener('focus', placeZoom);
+    link.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') placeZoom(); });
+    link.addEventListener('focus', () => { if (link.matches(':focus-visible')) placeZoom(); });
+    for (const event of ['pointerleave', 'blur']) link.addEventListener(event, () => { if (enlarged === link) dismissZoom(); });
   }
+  window.addEventListener('scroll', dismissZoom, {passive: true});
+  window.addEventListener('resize', dismissZoom);
   for (const link of $$('[data-demo]')) {
     const frame = link.matches('.media-frame') ? link : $('.media-frame', link);
     if (!frame || !$('video', frame)) continue;
