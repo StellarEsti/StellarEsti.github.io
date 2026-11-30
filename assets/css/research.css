@@ -174,8 +174,11 @@ main > section { margin-bottom: 36px }
 .background time { font-size: .85rem; color: var(--muted); padding-top: 2px }
 
 .intern-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px }
-.internship { border-left: 3px solid var(--accent); background: var(--soft); padding: 14px 16px }
-.intern-heading { display: flex; justify-content: space-between; gap: 12px; align-items: baseline }
+.internship { border: 1px solid var(--rule); border-radius: 9px; background: var(--page); padding: 16px 18px }
+.intern-heading { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; border-bottom: 1px solid var(--rule); padding-bottom: 12px; margin-bottom: 10px }
+.intern-mark { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 11px; background: #fff; box-shadow: inset 0 0 0 1px #232a301a }
+.intern-mark.nio-mark { background: #182126; box-shadow: inset 0 0 0 1px #ffffff24 }
+.intern-mark img { display: block; object-fit: contain }
 .intern-heading h3 { font-size: 1.16rem; letter-spacing: -.025em }
 .intern-heading time { color: var(--accent); font-size: .85rem; font-weight: 610; font-variant-numeric: tabular-nums }
 .internship p { font-size: .94rem; line-height: 1.48 }
