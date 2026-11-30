@@ -375,20 +375,24 @@
       if (!entry.isIntersecting && observedFrame === entry.target) stopPreview();
     }
   });
-  for (const link of $$('.paper-media')) {
+  const portraitHover = matchMedia('(hover: hover) and (pointer: fine)');
+  for (const link of $$('.paper-media, .portrait')) {
+    const portrait = link.matches('.portrait');
     function placeZoom() {
-      if (!zoomMedia.matches || dialog.open || link.closest('.is-dragging') || link.tabIndex === -1) return;
+      if (!(portrait ? portraitHover : zoomMedia).matches || dialog.open || link.closest('.is-dragging') || link.tabIndex === -1) return;
       dismissZoom();
       const box = link.getBoundingClientRect();
       const poster = $('img', link);
       const ratio = Number(poster.getAttribute('width')) / Number(poster.getAttribute('height'));
-      const width = Math.min(box.width * 2.7, innerWidth - box.left - 12, (innerHeight - 20) * ratio);
+      const width = portrait ? Math.min(320, box.width * 2, innerWidth - 16, innerHeight - 16)
+        : Math.min(box.width * 2.7, innerWidth - box.left - 12, (innerHeight - 20) * ratio);
       if (width <= box.width) return;
       const height = width / ratio;
       const top = Math.max(8, Math.min(innerHeight - height - 8, box.top + (box.height - height) / 2));
       enlarged = link;
       link.dataset.enlarged = '';
-      link.style.setProperty('--peek-x', box.left + 'px');
+      const left = portrait ? Math.max(8, Math.min(innerWidth - width - 8, box.left + (box.width - width) / 2)) : box.left;
+      link.style.setProperty('--peek-x', left + 'px');
       link.style.setProperty('--peek-y', top + 'px');
       link.style.setProperty('--peek-w', width + 'px');
       link.style.setProperty('--peek-h', height + 'px');
@@ -398,6 +402,7 @@
     for (const event of ['pointerleave', 'blur']) link.addEventListener(event, () => { if (enlarged === link) dismissZoom(); });
   }
   window.addEventListener('scroll', dismissZoom, {passive: true});
+  $('.profile').addEventListener('scroll', dismissZoom, {passive: true});
   window.addEventListener('resize', dismissZoom);
   for (const link of $$('[data-demo]')) {
     const frame = link.matches('.media-frame') ? link : $('.media-frame', link);
