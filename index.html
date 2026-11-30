@@ -91,9 +91,9 @@
               </span>
               <span class="film-copy"><strong>Mobile mapping rig</strong><small>Radar and LiDAR hardware</small></span>
             </a>
-            <a class="film-card" href="assets/research/projects/raforge.mp4" data-demo data-title="RaForge" data-description="RaForge combines a physics-based prior with diffusion to generate radar range–azimuth spectra from LiDAR geometry. This clip shows the two views side by side in CARLA." data-project="https://shengpeng.wang/raforge/" aria-label="Watch demo for RaForge">
+            <a class="film-card film-full-frame" href="assets/research/projects/raforge.mp4" data-demo data-title="RaForge" data-description="RaForge combines a physics-based prior with diffusion to generate radar range–azimuth spectra from LiDAR geometry. All four panels of the original CARLA driving sequence are shown together." data-project="https://shengpeng.wang/raforge/" aria-label="Watch demo for RaForge">
               <span class="media-frame">
-                <img src="assets/research/projects/raforge.webp" width="768" height="432" alt="A moving LiDAR point cloud in CARLA and the radar range–azimuth spectrum generated from it" loading="lazy" decoding="async">
+                <img src="assets/research/projects/raforge.webp" width="1280" height="720" alt="Four synchronized LiDAR, camera, and simulated radar panels from the CARLA driving sequence" loading="lazy" decoding="async">
                 <video muted loop playsinline preload="none" data-src="assets/research/projects/raforge.mp4" aria-hidden="true"></video>
                 <span class="film-play" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
               </span>
@@ -196,9 +196,9 @@
                 <figcaption>System diagram</figcaption>
               </figure>
               <figure class="gallery-slide">
-                <a class="paper-media media-frame" href="assets/research/projects/raforge.mp4" data-demo data-title="RaForge · Driving demo" data-description="A moving LiDAR point cloud and the radar spectrum RaForge generates for a CARLA driving scene." data-project="https://shengpeng.wang/raforge/" aria-label="Play driving demo for RaForge">
+                <a class="paper-media media-frame" href="assets/research/projects/raforge.mp4" data-demo data-title="RaForge · Driving demo" data-description="Four synchronized CARLA panels show bird’s-eye LiDAR, the camera view, the simulated radar spectrum, and LiDAR from the driver’s viewpoint." data-project="https://shengpeng.wang/raforge/" aria-label="Play driving demo for RaForge">
                   <span class="paper-visual">
-                    <img src="assets/research/projects/raforge.webp" width="768" height="432" alt="A moving LiDAR point cloud and the radar spectrum RaForge generates for a CARLA driving scene." loading="lazy" decoding="async">
+                    <img src="assets/research/projects/raforge.webp" width="1280" height="720" alt="Four synchronized CARLA panels show bird’s-eye LiDAR, the camera view, the simulated radar spectrum, and LiDAR from the driver’s viewpoint." loading="lazy" decoding="async">
                     <video muted playsinline loop preload="none" data-src="assets/research/projects/raforge.mp4" aria-hidden="true"></video>
                   </span>
                 </a>
@@ -227,13 +227,12 @@
                 <figcaption>System diagram</figcaption>
               </figure>
               <figure class="gallery-slide">
-                <a class="paper-media media-frame" href="assets/research/papers/rnp-results.mp4" data-demo data-title="RNP-ICP · Results walkthrough" data-description="A walkthrough of Figures 3 and 5, comparing accumulated radar maps and trajectories on View of Delft and 4D Radar Campus." aria-label="Play results walkthrough for RNP-ICP">
+                <a class="paper-media media-frame" href="assets/research/papers/rnp-results.webp" data-zoom data-title="RNP-ICP · Registration detail" data-description="Detail from Figure 3 comparing VGICP and RNP-ICP on the Campus1 sequence. The dashed line shows the ground truth." aria-label="Enlarge registration detail for RNP-ICP">
                   <span class="paper-visual">
-                    <img src="assets/research/papers/rnp-results.webp" width="1280" height="720" alt="VGICP and RNP-ICP accumulated radar maps followed by trajectory comparisons on Delft and Campus sequences." loading="lazy" decoding="async">
-                    <video muted playsinline loop preload="none" data-src="assets/research/papers/rnp-results.mp4" aria-hidden="true"></video>
+                    <img src="assets/research/papers/rnp-results.webp" width="1280" height="720" alt="VGICP and RNP-ICP maps side by side with the ground-truth trajectory." loading="lazy" decoding="async">
                   </span>
                 </a>
-                <figcaption>Results walkthrough</figcaption>
+                <figcaption>Registration detail</figcaption>
               </figure>
               <figure class="gallery-slide">
                 <a class="paper-media media-frame" href="assets/research/papers/rnp-mapping.webp" data-zoom data-title="RNP-ICP · Accumulated maps" data-description="Accumulated radar point-cloud maps from the 4D Radar Campus1 registration experiments in Figure 3 of RNP-ICP." aria-label="Enlarge accumulated maps for RNP-ICP">
@@ -311,6 +310,14 @@
                 <figcaption>System diagram</figcaption>
               </figure>
               <figure class="gallery-slide">
+                <a class="paper-media media-frame" href="assets/research/papers/calibration-spectral-cues.webp" data-zoom data-title="RadarCalib · Spectral angular cues" data-description="Figure 1 contrasts the ambiguous solutions of sparse point-based calibration with RadarCalib’s spectral angular cues and stable SO(3) optimization." aria-label="Enlarge Figure 1 comparing point-based and spectral calibration">
+                  <span class="paper-visual">
+                    <img src="assets/research/papers/calibration-spectral-cues.webp" width="2364" height="869" alt="Point-based calibration and its unstable solution domain above the spectral map, angular derivative, and stable solution domain of RadarCalib." loading="lazy" decoding="async">
+                  </span>
+                </a>
+                <figcaption>Spectral angular cues · Fig. 1</figcaption>
+              </figure>
+              <figure class="gallery-slide">
                 <a class="paper-media media-frame" href="assets/research/papers/calibration-demo.mp4" data-demo data-title="RadarCalib · Calibration demo" data-description="An excerpt from 0:39–0:49 of the ECCV supplementary video. The three synchronized views compare iKalibr, RadarCalib, and LiDAR ground truth." aria-label="Play calibration demo for RadarCalib">
                   <span class="paper-visual">
                     <img src="assets/research/papers/calibration-demo.webp" width="1536" height="568" alt="Mapping after iKalibr calibration (left) and RadarCalib calibration (center), beside the LiDAR ground truth (right)." loading="lazy" decoding="async">
@@ -363,13 +370,13 @@
                 <figcaption>System diagram</figcaption>
               </figure>
               <figure class="gallery-slide">
-                <a class="paper-media media-frame" href="assets/research/papers/rauf.mp4" data-demo data-title="RaUF · Road-scene demo" data-description="RaUF radar reconstructions alongside the corresponding road scene." data-project="https://shengpeng.wang/rauf/" aria-label="Play road-scene demo for RaUF">
+                <a class="paper-media media-frame" href="assets/research/papers/rauf.mp4" data-demo data-title="RaUF · Four-panel road demo" data-description="Three radar views and the synchronized road camera in the original four-panel layout." data-project="https://shengpeng.wang/rauf/" aria-label="Play road-scene demo for RaUF">
                   <span class="paper-visual">
-                    <img src="assets/research/papers/rauf-demo.webp" width="896" height="504" alt="RaUF radar reconstructions alongside the corresponding road scene." loading="lazy" decoding="async">
+                    <img src="assets/research/papers/rauf-demo.webp" width="1522" height="1224" alt="Three radar views and the synchronized road camera in the original four-panel layout." loading="lazy" decoding="async">
                     <video muted playsinline loop preload="none" data-src="assets/research/papers/rauf.mp4" aria-hidden="true"></video>
                   </span>
                 </a>
-                <figcaption>Road-scene demo</figcaption>
+                <figcaption>Four-panel road demo</figcaption>
               </figure>
             </div>
           </div>
@@ -378,7 +385,7 @@
             <div class="paper-links">
               <a target="_blank" rel="noopener" href="https://openaccess.thecvf.com/content/CVPR2026/html/Wang_RaUF_Learning_the_Spatial_Uncertainty_Field_of_Radar_CVPR_2026_paper.html">Paper</a>
               <a target="_blank" rel="noopener" href="https://shengpeng.wang/rauf/">Project</a>
-              <a href="assets/research/papers/rauf.mp4" data-demo data-title="RaUF · Radar reconstruction" data-description="RaUF radar reconstructions alongside the corresponding road scene." data-project="https://shengpeng.wang/rauf/">Demo</a>
+              <a href="assets/research/papers/rauf.mp4" data-demo data-title="RaUF · Radar reconstruction" data-description="Three radar views and the synchronized road camera in the original four-panel layout." data-project="https://shengpeng.wang/rauf/">Demo</a>
               <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2603.01026">arXiv</a>
               <a target="_blank" rel="noopener" href="https://cvpr.thecvf.com/media/PosterPDFs/CVPR%202026/38102.png">Poster</a>
             </div>
@@ -435,23 +442,6 @@
                   </span>
                 </a>
                 <figcaption>System diagram</figcaption>
-              </figure>
-              <figure class="gallery-slide">
-                <a class="paper-media media-frame" href="assets/research/papers/lindiff-results.mp4" data-demo data-title="LinDiff · Signal walkthrough" data-description="A walkthrough of the authors’ chirp spectrograms and FFT peak plots at 0, −10, and −30 dB signal-to-noise ratios." aria-label="Play signal walkthrough for LinDiff">
-                  <span class="paper-visual">
-                    <img src="assets/research/papers/lindiff-results.webp" width="1280" height="720" alt="Original chirp spectrograms and FFT peaks at signal-to-noise ratios of 0, −10, and −30 dB." loading="lazy" decoding="async">
-                    <video muted playsinline loop preload="none" data-src="assets/research/papers/lindiff-results.mp4" aria-hidden="true"></video>
-                  </span>
-                </a>
-                <figcaption>Signal walkthrough</figcaption>
-              </figure>
-              <figure class="gallery-slide">
-                <a class="paper-media media-frame" href="assets/research/papers/lora-denoising.webp" data-zoom data-title="LinDiff · Chirp detection" data-description="Chirp spectrograms and FFT peaks at three signal-to-noise ratios." aria-label="Enlarge signal detection results for LinDiff">
-                  <span class="paper-visual">
-                    <img src="assets/research/papers/lora-denoising.webp" width="960" height="540" alt="Chirp spectrograms and FFT peaks at three signal-to-noise ratios" loading="lazy" decoding="async">
-                  </span>
-                </a>
-                <figcaption>Chirp detection</figcaption>
               </figure>
             </div>
           </div>
@@ -594,7 +584,7 @@
           <div class="paper-gallery" role="group" aria-label="Collaborative radar SLAM media">
             <div class="gallery-track" id="gallery-collaborative-slam">
               <figure class="gallery-slide">
-                <a class="paper-media media-frame" href="assets/research/papers/collaborative-demo.mp4" data-demo data-project="https://radar-cslam-page.vercel.app/" data-title="Radar-CSLAM · Collaborative mapping demo" data-description="Multi-vehicle mapping in CARLA, from the related Radar-CSLAM project. The paper’s published daytime and nighttime results are available in the separate figure walkthrough." aria-label="Play the related Radar-CSLAM collaborative mapping demo">
+                <a class="paper-media media-frame" href="assets/research/papers/collaborative-demo.mp4" data-demo data-project="https://radar-cslam-page.vercel.app/" data-title="Radar-CSLAM · Collaborative mapping demo" data-description="Multi-vehicle mapping in CARLA, from the related Radar-CSLAM project." aria-label="Play the related Radar-CSLAM collaborative mapping demo">
                   <span class="paper-visual">
                     <img src="assets/research/papers/collaborative-demo.webp" width="960" height="540" alt="Radar-CSLAM builds a shared map from multiple vehicles in CARLA, with a synchronized junction detail" loading="lazy" decoding="async">
                     <video muted playsinline loop preload="none" data-src="assets/research/papers/collaborative-demo.mp4" aria-hidden="true"></video>
@@ -602,30 +592,13 @@
                 </a>
                 <figcaption>Related project demo</figcaption>
               </figure>
-              <figure class="gallery-slide">
-                <a class="paper-media media-frame" href="assets/research/papers/collaborative-slam-system.webp" data-zoom data-title="Collaborative radar SLAM · System diagram" data-description="Figure 1 of the journal paper traces the flow from onboard observations to a shared map." aria-label="Enlarge system diagram for Collaborative radar SLAM">
-                  <span class="paper-visual">
-                    <img src="assets/research/papers/collaborative-slam-system.webp" width="2562" height="696" alt="Onboard radar and IMU processing builds local maps. The edge server aligns them, detects loops, and optimizes global poses." loading="lazy" decoding="async">
-                  </span>
-                </a>
-                <figcaption>System diagram</figcaption>
-              </figure>
-              <figure class="gallery-slide">
-                <a class="paper-media media-frame" href="assets/research/papers/collaborative-slam.mp4" data-demo data-title="Collaborative radar SLAM · Day/night results" data-description="A walkthrough of published results from the five-vehicle CARLA simulation, including the errors in Table 2." aria-label="Play day/night results for Collaborative radar SLAM">
-                  <span class="paper-visual">
-                    <img src="assets/research/papers/collaborative-slam.webp" width="1024" height="576" alt="Daytime and nighttime mapping results from Figures 4 and 5 of the paper." loading="lazy" decoding="async">
-                    <video muted playsinline loop preload="none" data-src="assets/research/papers/collaborative-slam.mp4" aria-hidden="true"></video>
-                  </span>
-                </a>
-                <figcaption>Day/night results</figcaption>
-              </figure>
             </div>
           </div>
           <div class="paper-copy">
             <h3><a target="_blank" rel="noopener" href="https://www.wlwxb.com.cn/en/article/doi/10.11959/j.issn.2096-3750.2024.00416/">Research on millimeter-wave radar-assisted multi-agent collaborative localization and mapping</a></h3>
             <div class="paper-links">
               <a target="_blank" rel="noopener" href="https://www.wlwxb.com.cn/en/article/doi/10.11959/j.issn.2096-3750.2024.00416/">Paper</a>
-              <a href="assets/research/papers/collaborative-slam.mp4" data-demo data-title="Published results · Day and night" data-poster="assets/research/papers/collaborative-slam.webp" data-description="Figure walkthrough of the five-vehicle CARLA simulation from Figures 4 and 5 of the paper, with the errors reported in Table 2.">Day/night results</a>
+
               <a target="_blank" rel="noopener" href="https://radar-cslam-page.vercel.app/">Related project</a>
             </div>
             <p class="paper-summary">Each robot filters its radar returns to build a local map. The robots share these maps and jointly refine their trajectories and the geometry of the scene.</p>
