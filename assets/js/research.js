@@ -54,7 +54,7 @@
   }
 
   function setReelLabel() {
-    $('span', reelToggle).textContent = reelPaused ? 'Play reel' : 'Pause reel';
+    $('span', reelToggle).textContent = reelPaused ? '继续滚动' : '暂停滚动';
     $('use', reelToggle).setAttribute('href', reelPaused ? '#i-play' : '#i-pause');
     reelToggle.setAttribute('aria-pressed', String(reelPaused));
   }
@@ -228,7 +228,7 @@
   figurePane.id = 'figure-pane';
   figurePane.tabIndex = 0;
   figurePane.setAttribute('role', 'region');
-  figurePane.setAttribute('aria-label', 'Research figure');
+  figurePane.setAttribute('aria-label', '研究图示');
   figurePane.hidden = true;
   const image = document.createElement('img');
   figurePane.append(image);
@@ -237,7 +237,7 @@
   const fullImage = $('.full-figure', dialog);
   function sizeFigure(full) {
     figurePane.classList.toggle('full-size', full);
-    fullImage.textContent = full ? 'Fit image' : 'Full-size image';
+    fullImage.textContent = full ? '适应窗口' : '查看原图';
     fullImage.setAttribute('aria-pressed', String(full));
   }
   fullImage.addEventListener('click', () => sizeFigure(!figurePane.classList.contains('full-size')));
@@ -347,8 +347,8 @@
   });
 
   const views = {
-    radar: {image: 'assets/research/projects/rbmap-hero.webp', video: 'assets/research/projects/rbmap.mp4', alt: 'RBMap’s radar occupancy field and the sensor trajectory in a hallway'},
-    lidar: {image: 'assets/research/rbmap-lidar.webp', video: 'assets/research/rbmap-lidar.mp4', alt: 'LiDAR reference geometry and the sensor trajectory in the same hallway'}
+    radar: {image: 'assets/research/projects/rbmap-hero.webp', video: 'assets/research/projects/rbmap.mp4', alt: 'RBMap 估计的走廊雷达占据场及传感器轨迹'},
+    lidar: {image: 'assets/research/rbmap-lidar.webp', video: 'assets/research/rbmap-lidar.mp4', alt: '同一走廊的激光雷达参考几何与传感器轨迹'}
   };
   for (const button of $$('[data-mode]')) button.addEventListener('click', () => {
     if (button.getAttribute('aria-pressed') === 'true') return;
@@ -367,7 +367,7 @@
     player.poster = view.image;
     player.src = view.video;
     player.load();
-    $('.dialog-details p').textContent = view.alt + '.';
+    $('.dialog-details p').textContent = view.alt + '。';
   });
 
   const visibility = new IntersectionObserver(entries => {
@@ -427,7 +427,7 @@
   const themeButton = $('.theme-toggle');
   function setTheme(dark) {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    const label = dark ? 'Switch to light theme' : 'Switch to dark theme';
+    const label = dark ? '切换至浅色模式' : '切换至深色模式';
     themeButton.setAttribute('aria-label', label);
     themeButton.title = label;
     $('use', themeButton).setAttribute('href', dark ? '#i-moon' : '#i-sun');

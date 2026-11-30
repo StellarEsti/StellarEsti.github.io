@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 588" width="1200" height="588">
-  <title>World land and boundaries</title>
-  <desc>Natural Earth 1:50m land, lakes, and international land boundaries in the Miller cylindrical projection centered on 11.5 degrees east.</desc>
+  <title>世界陆地与国界</title>
+  <desc>底图采用 Natural Earth 的 1:5000 万陆地、湖泊和国界数据，以东经 11.5 度为中央经线，使用米勒圆柱投影。</desc>
   <metadata>Public domain geography from Natural Earth, naturalearthdata.com.</metadata>
   <style>
     .north { stop-color: #aebfc1 } .middle { stop-color: #98b0ac } .south { stop-color: #b1c2b8 }
