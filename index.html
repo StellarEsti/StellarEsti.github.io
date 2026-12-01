@@ -14,9 +14,9 @@
   <link rel="icon" href="assets/research/avatar-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/research/avatar-icon.png">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/research.css?v=20261201-wide">
+  <link rel="stylesheet" href="assets/css/research.css?v=20261201-flags">
   <script src="assets/js/research.js?v=20261201-atlas" defer></script>
-  <script src="assets/js/visitor-map.js?v=20261201-atlas" defer></script>
+  <script src="assets/js/visitor-map.js?v=20261201-flags" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#content">跳至正文</a>
@@ -816,49 +816,19 @@
       </div>
     </section>
     <footer class="end-notes">
-      <section id="visitors" class="visitor-map" aria-labelledby="visitor-title" data-extent="world">
-        <div class="section-head">
-          <h2 id="visitor-title">访客地图</h2>
-          <div class="atlas-views" role="group" aria-label="地图视角" hidden>
-            <button type="button" data-extent="world" aria-pressed="true" aria-controls="visitor-atlas">全球</button>
-            <button type="button" data-extent="asia" aria-pressed="false" aria-controls="visitor-atlas">东亚</button>
-          </div>
-        </div>
-        <figure class="atlas">
-          <div class="atlas-stage" id="visitor-atlas" role="img" aria-label="访客地理分布与位于中国武汉的研究基地">
-            <div class="atlas-plot">
-              <div class="atlas-geography">
-                <img data-visitor-image data-src="https://mapmyvisitors.com/map.png?d=5uj-68MP2tUEXdxqUMdQf5fQQY_Q4iqXJkH2U5eVhqw&amp;w=760&amp;t=n&amp;co=ffffff&amp;cl=ffffff&amp;cmn=df3949&amp;cmo=933840" width="1200" height="588" alt="" hidden>
-                <noscript><img src="https://mapmyvisitors.com/map.png?d=5uj-68MP2tUEXdxqUMdQf5fQQY_Q4iqXJkH2U5eVhqw&amp;w=760&amp;t=n&amp;co=ffffff&amp;cl=ffffff&amp;cmn=df3949&amp;cmo=933840" width="1200" height="588" alt=""></noscript>
-              </div>
-              <div class="atlas-grid" aria-hidden="true">
-                <i class="meridian" style="left:19.49%"><span>西经 120°</span></i>
-                <i class="meridian" style="left:33.40%"><span>西经 60°</span></i>
-                <i class="meridian" style="left:47.31%"><span>0°</span></i>
-                <i class="meridian" style="left:61.22%"><span>东经 60°</span></i>
-                <i class="meridian" style="left:75.13%"><span>东经 120°</span></i>
-                <i class="parallel" style="top:29.72%"><span>北纬 60°</span></i>
-                <i class="parallel" style="top:47.54%"><span>北纬 30°</span></i>
-                <i class="parallel equator" style="top:62.17%"><span>0°</span></i>
-                <i class="parallel" style="top:76.80%"><span>南纬 30°</span></i>
-              </div>
-            </div>
-            <span class="atlas-north" aria-hidden="true">北<svg viewBox="0 0 16 24"><path d="M8 1 14 22 8 17Z" fill="currentColor"/><path d="M8 1 2 22 8 17Z"/></svg></span>
-            <div class="atlas-base">
-              <span class="atlas-target" aria-hidden="true"></span>
-              <span class="atlas-callout"><strong>武汉</strong><small>研究基地</small></span>
-            </div>
-          </div>
-          <figcaption class="atlas-caption">
-            <div class="atlas-key"><span class="atlas-legend">访客位置</span><time datetime="2025-11-27">自 2025 年 11 月起</time></div>
-            <a class="atlas-source" href="https://mapmyvisitors.com/web/1c0wx" target="_blank" rel="noopener" title="查看访客统计" aria-label="在 MapMyVisitors 查看访客统计">MapMyVisitors <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg></a>
+      <section id="visitors" class="visitor-map" aria-labelledby="visitor-title">
+        <div class="section-head"><h2 id="visitor-title">访客地图</h2></div>
+        <figure class="visitor-figure">
+          <a href="https://s05.flagcounter.com/more/GnB8/" target="_blank" rel="noopener" aria-label="按国家和地区查看统计">
+            <img src="https://s05.flagcounter.com/map/GnB8/size_l/txt_000000/border_CCCCCC/pageviews_1/viewers_0/flags_0/" width="800" height="375" decoding="async" alt="世界地图上的旗帜表示访客所在的国家或地区">
+          </a>
+          <figcaption class="visitor-caption">
+            <span>自 2026 年 12 月 1 日起统计</span>
+            <a href="https://s05.flagcounter.com/more/GnB8/" target="_blank" rel="noopener">按国家和地区查看统计 ↗</a>
           </figcaption>
         </figure>
-        <div class="atlas-updates" data-visitor-controls hidden>
-          <button type="button" data-visitor-refresh>刷新地图</button>
-          <span role="status" data-loading="正在获取地图…" data-loaded="地图获取时间" data-error="暂时无法更新地图，请稍后重试。"></span>
-        </div>
-        <p class="atlas-note">标记仅显示可定位的访问，同一地点的访问可能重合。</p>
+        <p class="visitor-error" role="status" hidden>访客地图暂时无法加载。 <button type="button">重试</button></p>
+        <p class="visitor-history"><a href="https://mapmyvisitors.com/web/1c0wx" target="_blank" rel="noopener">查看旧版地图的历史统计</a></p>
       </section>
     </footer>
   </main>
