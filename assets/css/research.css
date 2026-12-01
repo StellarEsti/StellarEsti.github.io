@@ -86,14 +86,19 @@ main > section { margin-bottom: 36px }
 .reel-controls button { min-width: 30px; height: 30px; padding: 0; }
 .reel-controls .reel-toggle { padding: 0 10px; font-size: .8rem }
 .reel-controls svg { width: 14px; height: 14px }
-.film-shell { overflow: hidden; border-radius: 8px; background: #1d1d20; padding-block: 12px; position: relative }
-.film-shell::before, .film-shell::after { content: ""; position: absolute; left: 0; right: 0; height: 4px; background: repeating-linear-gradient(90deg, transparent 0 7px,#d1cbc5 7px 14px,transparent 14px 23px); pointer-events: none }
-.film-shell::before { top: 4px }.film-shell::after { bottom: 4px }
+.film-shell { overflow: hidden; border-radius: 8px; background: #1d1d20 }
 .film-window { overflow-x: auto; scrollbar-width: thin; overscroll-behavior-x: contain; touch-action: pan-x pan-y pinch-zoom }
 .enhanced .film-window { scrollbar-width: none }
 .enhanced .film-window::-webkit-scrollbar { display: none }
 .film-track, .film-sequence { display: flex; width: max-content; align-items: stretch }
-.film-sequence { gap: 6px; padding-inline-end: 6px }
+.film-sequence { position: relative; gap: 6px; padding-block: 12px; padding-inline-end: 6px }
+.film-sequence::before, .film-sequence::after {
+  content: ""; position: absolute; inset-inline: 0; height: 5px; pointer-events: none;
+  background-image: linear-gradient(90deg, transparent 28%, #d1cbc5 28% 72%, transparent 72%);
+  background-size: 23px 100%; background-repeat: round no-repeat;
+}
+.film-sequence::before { top: 3px }
+.film-sequence::after { bottom: 3px }
 .film-card { display: block; width: clamp(215px,18vw,265px); color: #fff; background: #272629; overflow: hidden; border-radius: 2px }
 .film-card:hover { text-decoration: none; color: #fff }
 .film-card:focus-visible { outline-offset: -3px; outline-color: #ffc1bf }
