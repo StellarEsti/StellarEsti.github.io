@@ -221,14 +221,6 @@ main > section { margin-bottom: 1.875rem }
 .award-items small { display: block; color: var(--muted); font-size: .85rem; margin-top: 2px }
 .award-archive { margin-top: 4px }
 .award-archive[open] > summary { margin-bottom: 8px }
-.end-notes { border-top: 1px solid var(--rule); padding: 22px 0 12px }
-.visitor-figure { border: 1px solid var(--rule); border-radius: 8px; overflow: hidden }
-.visitor-figure > a { display: block; background: white }
-.visitor-figure img { width: 100%; height: auto; display: block }
-.visitor-caption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; padding: .6rem .9rem; background: var(--soft); font-size: .85rem }
-.visitor-caption a { font-weight: 600 }
-.visitor-history, .visitor-error { margin-top: .5rem; color: var(--muted); font-size: .84rem }
-.visitor-error button { color: var(--accent); background: var(--page); border: 1px solid var(--rule); border-radius: 1rem; padding: .25rem .7rem; font: inherit }
 .paper-text { grid-template-columns: 1fr }
 .paper-venue .journal-name { color: inherit }
 .paper-venue .journal-name::before { content: none }
