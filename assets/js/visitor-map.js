@@ -1,14 +1,10 @@
 (() => {
+  'use strict';
   const map = document.querySelector('.visitor-map');
   if (!map) return;
 
   const views = map.querySelector('.atlas-views');
   const buttons = views.querySelectorAll('button');
-  const image = map.querySelector('[data-visitor-image]');
-  const error = map.querySelector('[data-visitor-error]');
-  const retry = map.querySelector('[data-visitor-retry]');
-  let timeout;
-
   views.hidden = false;
   buttons.forEach(button => {
     button.addEventListener('click', () => {
@@ -17,31 +13,46 @@
     });
   });
 
-  function finish(loaded) {
-    clearTimeout(timeout);
-    const returnFocus = loaded && document.activeElement === retry;
-    image.hidden = !loaded;
-    error.hidden = loaded;
-    retry.removeAttribute('aria-disabled');
-    if (returnFocus) map.querySelector('.atlas-source').focus({preventScroll: true});
+  const controls = map.querySelector('[data-visitor-controls]');
+  const refresh = controls.querySelector('button');
+  const status = controls.querySelector('[role="status"]');
+  let image = map.querySelector('[data-visitor-image]');
+  const source = image.dataset.src;
+  const clock = new Intl.DateTimeFormat(document.documentElement.lang, {hour: '2-digit', minute: '2-digit', second: '2-digit'});
+
+  function loadMap() {
+    if (refresh.hasAttribute('aria-disabled')) return;
+    refresh.setAttribute('aria-disabled', 'true');
+    status.textContent = status.dataset.loading;
+    const next = image.cloneNode(false);
+    const url = new URL(source);
+    // Request a map close to its display width so the provider's dots stay legible.
+    const width = map.querySelector('.atlas-stage').clientWidth;
+    url.searchParams.set('w', Math.min(1200, Math.max(320, width)));
+    url.searchParams.set('refresh', Date.now());
+    const timeout = setTimeout(() => finish(false), 15000);
+
+    function finish(loaded) {
+      clearTimeout(timeout);
+      next.onload = next.onerror = null;
+      refresh.removeAttribute('aria-disabled');
+      if (loaded) {
+        next.hidden = false;
+        image.replaceWith(next);
+        image = next;
+        status.textContent = status.dataset.loaded + ' ' + clock.format(new Date());
+      } else {
+        status.textContent = status.dataset.error;
+      }
+    }
+
+    next.onload = () => finish(next.naturalWidth > 1);
+    next.onerror = () => finish(false);
+    next.src = url.href;
   }
 
-  function startTimeout() {
-    clearTimeout(timeout);
-    timeout = setTimeout(() => finish(false), 15000);
-  }
-
-  image.addEventListener('load', () => finish(image.naturalWidth > 1));
-  image.addEventListener('error', () => finish(false));
-  retry.addEventListener('click', () => {
-    if (retry.getAttribute('aria-disabled') === 'true') return;
-    retry.setAttribute('aria-disabled', 'true');
-    startTimeout();
-    const url = new URL(image.src);
-    url.searchParams.set('retry', String(Date.now()));
-    image.src = url.href;
-  });
-
-  if (image.complete) finish(image.naturalWidth > 1);
-  else startTimeout();
+  controls.hidden = false;
+  refresh.addEventListener('click', loadMap);
+  window.addEventListener('pageshow', event => { if (event.persisted) loadMap(); });
+  loadMap();
 })();

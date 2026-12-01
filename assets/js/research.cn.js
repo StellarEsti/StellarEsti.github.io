@@ -376,9 +376,11 @@
     }
   });
   const portraitHover = matchMedia('(hover: hover) and (pointer: fine)');
-  for (const link of $$('.paper-media, .portrait, .film-card[data-demo]')) {
+  for (const link of $$('.paper-media, .portrait, .film-card')) {
     const portrait = link.matches('.portrait');
     const project = link.matches('.film-card');
+    const gallery = link.closest('.paper-gallery');
+    const scale = gallery && galleries.has(gallery) ? 2.5 : 3;
     function placeZoom() {
       const canZoom = project ? hover.matches && !reduced.matches : (portrait ? portraitHover : zoomMedia).matches;
       if (!canZoom || dialog.open || link.closest('.is-dragging') || (!project && link.tabIndex === -1)) return;
@@ -387,13 +389,13 @@
       const poster = $('img', link);
       const ratio = Number(poster.getAttribute('width')) / Number(poster.getAttribute('height'));
       const width = portrait ? Math.min(320, box.width * 2, innerWidth - 16, innerHeight - 16)
-        : Math.min(box.width * 2.7, project ? innerWidth - 16 : innerWidth - box.left - 12, (innerHeight - 20) * ratio);
+        : Math.min(box.width * scale, innerWidth - 16, (innerHeight - 20) * ratio);
       if (width <= box.width) return;
       const height = width / ratio;
       const top = Math.max(8, Math.min(innerHeight - height - 8, box.top + (box.height - height) / 2));
       enlarged = link;
       link.dataset.enlarged = '';
-      const left = portrait || project ? Math.max(8, Math.min(innerWidth - width - 8, box.left + (box.width - width) / 2)) : box.left;
+      const left = Math.max(8, Math.min(innerWidth - width - 8, box.left + (box.width - width) / 2));
       link.style.setProperty('--peek-x', left + 'px');
       link.style.setProperty('--peek-y', top + 'px');
       link.style.setProperty('--peek-w', width + 'px');

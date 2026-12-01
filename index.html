@@ -17,9 +17,9 @@
   <link rel="icon" href="assets/research/avatar-icon.png" type="image/png">
   <link rel="apple-touch-icon" href="assets/research/avatar-icon.png">
   <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/research.css">
-  <script src="assets/js/research.js" defer></script>
-  <script src="assets/js/visitor-map.js" defer></script>
+  <link rel="stylesheet" href="assets/css/research.css?v=20261201-atlas">
+  <script src="assets/js/research.js?v=20261201-atlas" defer></script>
+  <script src="assets/js/visitor-map.js?v=20261201-atlas" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#content">Skip to content</a>
@@ -98,7 +98,7 @@
             </a>
             <a class="film-card film-photo" href="assets/research/projects/rbmap-hardware.webp" data-zoom data-title="Mobile mapping rig" data-description="The lab’s wheeled acquisition platform carries radar capture boards and a LiDAR sensor on a shared frame." aria-label="View photograph of the mobile mapping rig">
               <span class="media-frame">
-                <img src="assets/research/projects/rbmap-hardware-thumb.webp" width="896" height="504" alt="Front view of the wheeled radar and LiDAR acquisition platform" loading="lazy" decoding="async">
+                <img src="assets/research/projects/rbmap-hardware.webp" width="1275" height="1700" alt="Front view of the wheeled radar and LiDAR acquisition platform" loading="lazy" decoding="async">
                 <span class="film-play" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
               </span>
               <span class="film-copy"><strong>Mobile mapping rig</strong><small>Radar and LiDAR hardware</small></span>
@@ -129,7 +129,7 @@
             </a>
             <a class="film-card film-photo" href="assets/research/projects/imu-odom-hardware.webp" data-zoom data-title="Wrist-worn IMU rig" data-description="A smartwatch and a reference inertial sensor are strapped to the same forearm during IMU-Odom data collection." data-project="https://metaiot.group/IMU-Odom/" aria-label="View photograph of the wrist-worn imu rig">
               <span class="media-frame">
-                <img src="assets/research/projects/imu-odom-hardware-thumb.webp" width="496" height="279" alt="A smartwatch and reference inertial sensor strapped to the same forearm" loading="lazy" decoding="async">
+                <img src="assets/research/projects/imu-odom-hardware.webp" width="942" height="706" alt="A smartwatch and reference inertial sensor strapped to the same forearm" loading="lazy" decoding="async">
                 <span class="film-play" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
               </span>
               <span class="film-copy"><strong>Wrist-worn IMU rig</strong><small>IMU-Odom data collection</small></span>
@@ -168,7 +168,7 @@
             </a>
             <a class="film-card film-photo" href="assets/research/projects/radarcalib-hardware.webp" data-zoom data-title="Radar–IMU calibration rig" data-description="A front-facing radar and a top-mounted IMU share a rigid housing in RadarCalib’s calibration experiments." data-project="https://doi.org/10.1007/978-3-032-36984-0_32" aria-label="View photograph of the radar–imu calibration rig">
               <span class="media-frame">
-                <img src="assets/research/projects/radarcalib-hardware-thumb.webp" width="555" height="312" alt="The front-facing radar board and top-mounted IMU on the calibration rig" loading="lazy" decoding="async">
+                <img src="assets/research/projects/radarcalib-hardware.webp" width="566" height="670" alt="The front-facing radar board and top-mounted IMU on the calibration rig" loading="lazy" decoding="async">
                 <span class="film-play" aria-hidden="true"><svg><use href="#i-zoom"/></svg></span>
               </span>
               <span class="film-copy"><strong>Radar–IMU calibration rig</strong><small>RadarCalib hardware</small></span>
@@ -832,7 +832,8 @@
           <div class="atlas-stage" id="visitor-atlas" role="img" aria-label="Map of visitor locations and the research base in Wuhan, China">
             <div class="atlas-plot">
               <div class="atlas-geography">
-                <img data-visitor-image src="https://mapmyvisitors.com/map.png?d=5uj-68MP2tUEXdxqUMdQf5fQQY_Q4iqXJkH2U5eVhqw&amp;w=1200&amp;t=n&amp;co=ffffff&amp;cl=ffffff&amp;cmn=b13e44&amp;cmo=b13e44" width="1200" height="588" alt="" decoding="async">
+                <img data-visitor-image data-src="https://mapmyvisitors.com/map.png?d=5uj-68MP2tUEXdxqUMdQf5fQQY_Q4iqXJkH2U5eVhqw&amp;w=760&amp;t=n&amp;co=ffffff&amp;cl=ffffff&amp;cmn=df3949&amp;cmo=933840" width="1200" height="588" alt="" hidden>
+                <noscript><img src="https://mapmyvisitors.com/map.png?d=5uj-68MP2tUEXdxqUMdQf5fQQY_Q4iqXJkH2U5eVhqw&amp;w=760&amp;t=n&amp;co=ffffff&amp;cl=ffffff&amp;cmn=df3949&amp;cmo=933840" width="1200" height="588" alt=""></noscript>
               </div>
               <div class="atlas-grid" aria-hidden="true">
                 <i class="meridian" style="left:19.49%"><span>120° W</span></i>
@@ -857,7 +858,11 @@
             <a class="atlas-source" href="https://mapmyvisitors.com/web/1c0wx" target="_blank" rel="noopener" title="View visitor statistics" aria-label="Open visitor statistics on MapMyVisitors">MapMyVisitors <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M4.5 4H12v7.5"/></svg></a>
           </figcaption>
         </figure>
-        <p class="atlas-error" data-visitor-error role="status" hidden>Visitor locations are unavailable. <button type="button" data-visitor-retry>Try again</button></p>
+        <div class="atlas-updates" data-visitor-controls hidden>
+          <button type="button" data-visitor-refresh>Refresh map</button>
+          <span role="status" data-loading="Fetching map…" data-loaded="Map fetched at" data-error="The map could not be updated. Try again shortly."></span>
+        </div>
+        <p class="atlas-note">Only visits with a known location appear. Visits from the same place may overlap.</p>
       </section>
     </footer>
   </main>
