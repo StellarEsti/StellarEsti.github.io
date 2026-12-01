@@ -376,22 +376,24 @@
     }
   });
   const portraitHover = matchMedia('(hover: hover) and (pointer: fine)');
-  for (const link of $$('.paper-media, .portrait')) {
+  for (const link of $$('.paper-media, .portrait, .film-card[data-demo]')) {
     const portrait = link.matches('.portrait');
+    const project = link.matches('.film-card');
     function placeZoom() {
-      if (!(portrait ? portraitHover : zoomMedia).matches || dialog.open || link.closest('.is-dragging') || link.tabIndex === -1) return;
+      const canZoom = project ? hover.matches && !reduced.matches : (portrait ? portraitHover : zoomMedia).matches;
+      if (!canZoom || dialog.open || link.closest('.is-dragging') || (!project && link.tabIndex === -1)) return;
       dismissZoom();
-      const box = link.getBoundingClientRect();
+      const box = (project ? $('.media-frame', link) : link).getBoundingClientRect();
       const poster = $('img', link);
       const ratio = Number(poster.getAttribute('width')) / Number(poster.getAttribute('height'));
       const width = portrait ? Math.min(320, box.width * 2, innerWidth - 16, innerHeight - 16)
-        : Math.min(box.width * 2.7, innerWidth - box.left - 12, (innerHeight - 20) * ratio);
+        : Math.min(box.width * 2.7, project ? innerWidth - 16 : innerWidth - box.left - 12, (innerHeight - 20) * ratio);
       if (width <= box.width) return;
       const height = width / ratio;
       const top = Math.max(8, Math.min(innerHeight - height - 8, box.top + (box.height - height) / 2));
       enlarged = link;
       link.dataset.enlarged = '';
-      const left = portrait ? Math.max(8, Math.min(innerWidth - width - 8, box.left + (box.width - width) / 2)) : box.left;
+      const left = portrait || project ? Math.max(8, Math.min(innerWidth - width - 8, box.left + (box.width - width) / 2)) : box.left;
       link.style.setProperty('--peek-x', left + 'px');
       link.style.setProperty('--peek-y', top + 'px');
       link.style.setProperty('--peek-w', width + 'px');
@@ -402,6 +404,9 @@
     for (const event of ['pointerleave', 'blur']) link.addEventListener(event, () => { if (enlarged === link) dismissZoom(); });
   }
   window.addEventListener('scroll', dismissZoom, {passive: true});
+  film.addEventListener('scroll', () => {
+    if (enlarged && film.contains(enlarged)) dismissZoom();
+  }, {passive: true});
   $('.profile').addEventListener('scroll', dismissZoom, {passive: true});
   window.addEventListener('resize', dismissZoom);
   for (const link of $$('[data-demo]')) {

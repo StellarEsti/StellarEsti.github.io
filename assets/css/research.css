@@ -109,8 +109,14 @@ main > section { margin-bottom: 36px }
 .film-copy { display: grid; gap: 3px; padding: 9px 12px 11px }
 .film-copy strong { font-weight: 600; font-size: 1rem; line-height: 1.25 }
 .film-copy small { font-size: .79rem; line-height: 1.35; color: #d0cdd1 }
-@media(hover:hover) { .film-card:hover .media-frame :is(img,video) { transform: scale(1.055) } }
+@media(hover:hover) { .film-card[data-zoom]:hover .media-frame img { transform: scale(1.055) } }
 .film-card.film-full-frame .media-frame :is(img,video) { object-fit: contain; transform: none }
+.film-card[data-enlarged] .media-frame { z-index: 5 }
+.film-card[data-enlarged] .media-frame video {
+  position: fixed; inset: auto; left: var(--peek-x); top: var(--peek-y);
+  width: var(--peek-w); height: var(--peek-h); object-fit: contain;
+  border-radius: 6px; background: #18181a; box-shadow: 0 8px 26px var(--shadow);
+}
 .news-list { list-style: none; padding: 0 0 0 8px }
 .news-list li { padding: 0 0 10px 18px; position: relative; border-left: 1px solid var(--rule) }
 .news-list li::before { content: ""; position: absolute; top: 6px; left: -4px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent) }
