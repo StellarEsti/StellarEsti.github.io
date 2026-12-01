@@ -47,11 +47,11 @@ svg { width: 1.12em; height: 1.12em; flex-shrink: 0; fill: none; stroke: current
 .enhanced .js-only { display: inline-flex !important }
 .skip { position: fixed; left: 10px; top: -80px; z-index: 10; border: 1px solid var(--accent); background: var(--page); padding: 7px 14px }
 .skip:focus { top: 10px }
-.page-layout { width: min(1120px, calc(100% - 64px)); margin: 50px auto 40px; display: grid; grid-template-columns: minmax(200px,300px) minmax(0,780px); gap: 40px; align-items: start; }
+.page-layout { width: min(70rem, calc(100% - 4rem)); margin: 58px auto 2.5rem; display: grid; grid-template-columns: minmax(12.5rem,18.75rem) minmax(0,48.75rem); gap: 2.5rem; align-items: start; }
 .profile { position: sticky; top: 28px; text-align: center; align-self: start; max-height: calc(100dvh - 38px); overflow-y: auto; scrollbar-width: thin; padding: 3px 8px 12px; }
-.profile h1 { margin: 0 0 15px; font-size: 1.75rem; font-weight: 600; letter-spacing: -.035em }
+.profile h1 { margin: 0 0 .9375rem; font-size: 1.75rem; font-weight: 600; letter-spacing: -.035em }
 .profile h1 a:hover { text-decoration: none }
-.portrait { display: block; width: 160px; aspect-ratio: 1; margin: 0 auto 7px; }
+.portrait { display: block; width: 10rem; aspect-ratio: 1; margin: 0 auto .5rem; }
 .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; box-shadow: 0 4px 20px var(--shadow) }
 @media (hover: hover) and (pointer: fine) {
   .portrait { cursor: zoom-in }
@@ -63,23 +63,23 @@ svg { width: 1.12em; height: 1.12em; flex-shrink: 0; fill: none; stroke: current
   @keyframes portrait-peek-in { from { transform: scale(.65) } }
 }
 .email { display: inline-block; font-size: 1rem; }
-.socials { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 10px 0 21px }
-.socials a { display: grid; place-items: center; width: 35px; height: 35px }
-.socials svg { width: 30px; height: 30px }
+.socials { display: flex; align-items: center; justify-content: center; gap: .875rem; margin: .625rem 0 1.3125rem }
+.socials a { display: grid; place-items: center; width: 2.1875rem; height: 2.1875rem }
+.socials svg { width: 2rem; height: 2rem }
 .socials a:hover { transform: translateY(-1px) }
-#navigation { display: grid; justify-items: center; gap: 3px }
-#navigation a { padding: 1px 3px; font-size: 1.065rem; line-height: 1.65 }
+#navigation { display: grid; justify-items: center; gap: .375rem }
+#navigation a { padding: 0 .1875rem; font-size: 1.1rem; line-height: 1.65; letter-spacing: .01em }
 #navigation a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; font-weight: 650 }
-.profile-foot { display: flex; align-items: center; justify-content: center; gap: 7px; margin-top: 23px; color: var(--muted) }
+.profile-foot { display: flex; align-items: center; justify-content: center; gap: .4375rem; margin-top: 1.4375rem; color: var(--muted) }
 .profile-foot small { font-size: .85rem }
 .theme-toggle { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; min-height: 28px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--accent) }
 .theme-toggle:hover { background: var(--tint) }
-main { min-width: 0; padding-top: 9px }
+main { min-width: 0; padding-top: .625rem }
 main:focus { outline: none }
-main > section { margin-bottom: 30px }
-#about-me p + p { margin-top: 20px }
-.section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px }
-.section-head h2 { display: inline-block; padding-bottom: 10px; border-bottom: 3px solid var(--accent); font-size: 1.75rem; line-height: 1.15; font-weight: 600; letter-spacing: -.025em }
+main > section { margin-bottom: 1.875rem }
+#about-me p + p { margin-top: 1.25rem }
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: .625rem }
+.section-head h2 { display: inline-block; padding-bottom: .625rem; background: linear-gradient(var(--accent),var(--accent)) left bottom / 100% .1875rem no-repeat; font-size: 1.75rem; line-height: 1.15; font-weight: 600; letter-spacing: -.02em }
 .reel-controls { gap: 5px; align-items: center }
 .reel-controls button, .scholar-link, .paper-links a { display: inline-flex; align-items: center; justify-content: center; gap: 5px; color: var(--accent); border: 1px solid var(--accent); background: var(--page); border-radius: 20px; }
 .reel-controls button:hover, .scholar-link:hover, .paper-links a:hover { background: var(--tint); color: var(--accent-hover); text-decoration: none }
@@ -99,7 +99,7 @@ main > section { margin-bottom: 30px }
 }
 .film-sequence::before { top: 3px }
 .film-sequence::after { bottom: 3px }
-.film-card { display: block; width: clamp(215px,18vw,265px); color: #fff; background: #272629; overflow: hidden; border-radius: 2px }
+.film-card { display: block; width: clamp(13.4375rem,18vw,16.5625rem); color: #fff; background: #272629; overflow: hidden; border-radius: 2px }
 .film-card:hover { text-decoration: none; color: #fff }
 .film-card:focus-visible { outline-offset: -3px; outline-color: #ffc1bf }
 .media-frame { position: relative; display: block; isolation: isolate }
@@ -123,16 +123,17 @@ main > section { margin-bottom: 30px }
   width: var(--peek-w); height: var(--peek-h); object-fit: contain;
   border-radius: 6px; background: #18181a; box-shadow: 0 8px 26px var(--shadow);
 }
-.news-list { list-style: none; padding: 0 0 0 8px }
-.news-list li { padding: 0 0 10px 18px; position: relative; border-left: 1px solid var(--rule) }
-.news-list li::before { content: ""; position: absolute; top: 6px; left: -4px; width: 7px; height: 7px; border-radius: 50%; background: var(--accent) }
-.news-list time { display: block; color: var(--accent); font-size: .8rem; font-weight: 620 }
+.news .section-head h2 { background: none; padding: 0; font-size: 1.5rem; font-weight: 500 }
+.news-list { list-style: none; padding: 0 0 0 .5625rem }
+.news-list li { padding: 0 0 .625rem 1.1875rem; position: relative; border-left: .125rem solid var(--rule) }
+.news-list li::before { content: ""; position: absolute; top: .295rem; left: -.4375rem; width: .75rem; height: .75rem; border-radius: 50%; background: var(--accent) }
+.news-list time { display: block; margin-bottom: -.125rem; color: var(--accent); font-size: .8125rem; font-weight: 600; letter-spacing: .01em }
 .news-list span { display: block; font-size: 1rem }
 .earlier-news { margin-left: 4px }
 .earlier-news summary { width: fit-content; cursor: pointer; color: var(--accent); font-size: .86rem }
 .earlier-news ul { margin-top: 8px }
 .scholar-link { font-size: .8rem; padding: 2px 10px }
-.paper { display: grid; grid-template-columns: minmax(0,min(49%,23.75rem)) minmax(0,1fr); gap: 20px; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--rule) }
+.paper { display: grid; grid-template-columns: minmax(0,min(49%,23.75rem)) minmax(0,1fr); gap: 1.25rem; align-items: center; padding: .9375rem 0; border-bottom: 1px solid var(--rule) }
 .paper:first-child { padding-top: 8px }
 .paper-gallery { position: relative; min-width: 0; width: 100% }
 .gallery-track { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; touch-action: pan-x pan-y pinch-zoom }
@@ -321,9 +322,8 @@ main > section { margin-bottom: 30px }
 @media(min-width:1500px) { html { font-size: 105% } }
 @media(min-width:1700px) { html { font-size: 110% } }
 @media(min-width:1900px) { html { font-size: 118% } }
-@media(min-width:1550px) {
-  .page-layout { width: min(1280px,80vw); grid-template-columns: 310px minmax(0,1fr); gap: 60px }
-}
+@media(min-width:2300px) { html { font-size: 132% } }
+@media(min-width:2800px) { html { font-size: 150% } }
 @media(max-width:960px) {
   .page-layout { display: block; width: min(780px,calc(100% - 40px)); margin-block: 28px }
   .profile { position: static; max-height: none; overflow: visible; padding: 0 0 18px; border-bottom: 1px solid var(--rule) }
