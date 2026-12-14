@@ -411,7 +411,35 @@
   }, {passive: true});
   $('.profile').addEventListener('scroll', dismissZoom, {passive: true});
   window.addEventListener('resize', dismissZoom);
-  for (const link of $$('[data-demo]')) {
+  const visibleClips = new Set();
+  function syncClip(video) {
+    const frame = video.parentElement;
+    if (!visibleClips.has(video) || document.hidden || dialog.open || reelPaused) {
+      video.pause();
+      frame.classList.remove('is-playing');
+      return;
+    }
+    if (!video.hasAttribute('src')) video.src = video.dataset.src;
+    video.muted = true;
+    video.play().then(() => {
+      if (!video.paused) frame.classList.add('is-playing');
+    }).catch(() => {});
+  }
+  const clips = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const video = entry.target.querySelector('video');
+      if (entry.isIntersecting) visibleClips.add(video);
+      else visibleClips.delete(video);
+      syncClip(video);
+    }
+  });
+  for (const card of $$('.film-card[data-demo]', film)) clips.observe(card);
+  const syncVisible = () => visibleClips.forEach(syncClip);
+  reelToggle.addEventListener('click', syncVisible);
+  document.addEventListener('visibilitychange', syncVisible);
+  new MutationObserver(syncVisible).observe(dialog, {attributes: true, attributeFilter: ['open']});
+  reduced.addEventListener('change', () => queueMicrotask(syncVisible));
+  for (const link of $$('.paper-media[data-demo]')) {
     const frame = link.matches('.media-frame') ? link : $('.media-frame', link);
     if (!frame || !$('video', frame)) continue;
     visibility.observe(frame);
