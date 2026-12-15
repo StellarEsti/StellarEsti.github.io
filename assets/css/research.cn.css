@@ -67,6 +67,12 @@ svg { width: 1.12em; height: 1.12em; flex-shrink: 0; fill: none; stroke: current
 .socials a { display: grid; place-items: center; width: 2.1875rem; height: 2.1875rem }
 .socials svg { width: 2rem; height: 2rem }
 .socials a:hover { transform: translateY(-1px) }
+.cv-actions { display: flex; width: fit-content; align-items: center; margin: -.45rem auto 1rem; border: 1px solid var(--rule); border-radius: 7px; background: var(--page); overflow: hidden }
+.cv-actions a { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; gap: 9px; padding: 0 12px; font-size: .88rem; font-weight: 600; outline-offset: -3px }
+.cv-actions small { color: var(--muted); font-size: .67rem; letter-spacing: .06em }
+.cv-actions a + a { border-left: 1px solid var(--rule); min-width: 40px }
+.cv-actions a:hover { text-decoration: none; background: var(--tint) }
+.cv-actions svg { width: 17px; height: 17px; stroke-width: 1.8 }
 #navigation { display: grid; justify-items: center; gap: .375rem }
 #navigation a { padding: 0 .1875rem; font-size: 1.1rem; line-height: 1.65; letter-spacing: .01em }
 #navigation a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; font-weight: 650 }
@@ -110,6 +116,11 @@ main > section { margin-bottom: 1.875rem }
 .film-card[data-zoom] .media-frame img { object-fit: contain; background: #fff }
 .film-card.film-photo .media-frame img { object-fit: cover; background: #202224 }
 .film-play { display: grid; place-items: center; width: 28px; height: 28px; position: absolute; right: 8px; bottom: 8px; border: 1px solid #ffffff8a; border-radius: 50%; background: #101014bb; color: white }
+.film-card .is-playing .film-play { opacity: 0 }
+.film-card .media-frame::after { content: ""; position: absolute; inset: auto 0 0; height: 3px; pointer-events: none; background: #eb7874; transform-origin: left; transform: scaleX(var(--played,0)); transition: transform .22s linear }
+.film-card[data-enlarged] .media-frame::after { display: none }
+.film-card[data-enlarged] .film-copy { background: #39383c }
+.film-card[data-enlarged] .media-frame :is(img,video) { box-shadow: 0 12px 38px #0003 }
 .film-play svg { width: 15px; height: 15px }
 .film-copy { display: grid; gap: 3px; padding: 9px 12px 11px }
 .film-copy strong { font-weight: 600; font-size: 1rem; line-height: 1.25 }
@@ -150,8 +161,8 @@ main > section { margin-bottom: 1.875rem }
 .media-pagination button:hover { background: var(--tint); color: var(--accent-hover) }
 .media-pagination svg { width: 15px; height: 15px }
 .media-counter { min-width: 27px; text-align: center; font-size: .67rem; font-variant-numeric: tabular-nums; white-space: nowrap }
-.paper-media { aspect-ratio: 16 / 9; border-radius: 6px; }
-.paper-visual { position: absolute; inset: 0; display: block; pointer-events: none; border-radius: inherit; overflow: hidden; background: #fff; border: 1px solid var(--rule) }
+.paper-media { aspect-ratio: 16 / 9; border-radius: 10px; }
+.paper-visual { position: absolute; inset: 0; display: block; pointer-events: none; border-radius: inherit; overflow: hidden; background: #fff; border: 1px solid var(--rule); box-shadow: 0 3px 12px var(--shadow) }
 .paper-visual img, .paper-visual video { object-fit: contain }
 .paper-media:focus-visible { outline-offset: -3px; z-index: 1 }
 .paper-visual::after { position: absolute; bottom: 6px; right: 6px; padding: 2px 6px; border-radius: 3px; font-size: .69rem; line-height: 1.45; color: white; background: #1b1b1de6; opacity: 0 }
@@ -224,8 +235,8 @@ main > section { margin-bottom: 1.875rem }
 .paper-text { grid-template-columns: 1fr }
 .paper-venue .journal-name { color: inherit }
 .paper-venue .journal-name::before { content: none }
-.demo-dialog { width: min(960px,calc(100% - 26px)); max-height: 93dvh; margin: auto; padding: 0; color: var(--text); background: var(--page); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 24px 90px #0005 }
-.demo-dialog::backdrop { background: #151519c9; backdrop-filter: blur(3px) }
+.demo-dialog { width: min(1200px,calc(100% - 26px)); max-height: 93dvh; margin: auto; padding: 0; color: var(--text); background: var(--page); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 24px 90px #0005 }
+.demo-dialog::backdrop { background: #111218bf; backdrop-filter: blur(7px); backdrop-filter: blur(3px) }
 .dialog-bar, .dialog-details { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 13px 18px }
 .dialog-bar h2 { font-size: clamp(1rem,2.2vw,1.35rem); line-height: 1.3; margin-right: auto; overflow-wrap: anywhere }
 .dialog-bar > button { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: 50%; color: var(--accent); background: var(--page); border: 1px solid var(--rule) }
@@ -262,13 +273,16 @@ main > section { margin-bottom: 1.875rem }
 }
 @media(max-width:600px) {
   .page-layout { width: calc(100% - 34px); margin-block: 18px }
-  .profile { display: grid; grid-template-columns: auto minmax(0,1fr); grid-template-areas: "photo name" "photo email" "photo social" "navigation navigation" "foot foot"; text-align: left; column-gap: 14px; align-items: center; padding-bottom: 10px }
+  .profile { display: grid; grid-template-columns: auto minmax(0,1fr); grid-template-areas: "photo name" "photo email" "photo social" "cv cv" "navigation navigation" "foot foot"; text-align: left; column-gap: 14px; align-items: center; padding-bottom: 10px }
   .profile h1 { grid-area: name; margin: 0; font-size: clamp(1.34rem,5.7vw,1.75rem); line-height: 1.15 }
   .portrait { grid-area: photo; width: clamp(68px,19vw,94px); margin: 0 }
   .profile .email { grid-area: email; font-size: .9rem }
   .socials { grid-area: social; justify-content: flex-start; gap: 8px; margin: 0 }
   .socials a { width: 32px; height: 32px }
   .socials svg { width: 23px; height: 23px }
+  .cv-actions { grid-area: cv; margin: 10px 0 0; width: 100% }
+  .cv-actions a:first-child { flex: 1 }
+  .cv-actions a { min-height: 40px }
   #navigation { grid-area: navigation; display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; justify-items: center; margin-top: 10px; gap: 0 2px }
   #navigation a { display: inline-flex; align-items: center; min-height: 37px; font-size: clamp(.8rem,3.65vw,.91rem); padding-inline: 1px; white-space: nowrap }
   .profile-foot { grid-area: foot; margin-top: 3px }

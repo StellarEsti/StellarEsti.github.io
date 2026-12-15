@@ -433,7 +433,15 @@
       syncClip(video);
     }
   });
-  for (const card of $$('.film-card[data-demo]', film)) clips.observe(card);
+  for (const card of $$('.film-card[data-demo]', film)) {
+    const video = $('video', card);
+    video.addEventListener('timeupdate', () => {
+      if (video.duration && visibleClips.has(video)) {
+        video.parentElement.style.setProperty('--played', video.currentTime / video.duration);
+      }
+    });
+    clips.observe(card);
+  }
   const syncVisible = () => visibleClips.forEach(syncClip);
   reelToggle.addEventListener('click', syncVisible);
   document.addEventListener('visibilitychange', syncVisible);
