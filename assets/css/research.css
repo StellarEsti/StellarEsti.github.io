@@ -236,7 +236,7 @@ main > section { margin-bottom: 1.875rem }
 .paper-venue .journal-name { color: inherit }
 .paper-venue .journal-name::before { content: none }
 .demo-dialog { width: min(1200px,calc(100% - 26px)); max-height: 93dvh; margin: auto; padding: 0; color: var(--text); background: var(--page); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 24px 90px #0005 }
-.demo-dialog::backdrop { background: #111218bf; backdrop-filter: blur(7px); backdrop-filter: blur(3px) }
+.demo-dialog::backdrop { background: #111218bf; backdrop-filter: blur(6px) }
 .dialog-bar, .dialog-details { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding: 13px 18px }
 .dialog-bar h2 { font-size: clamp(1rem,2.2vw,1.35rem); line-height: 1.3; margin-right: auto; overflow-wrap: anywhere }
 .dialog-bar > button { flex: none; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border-radius: 50%; color: var(--accent); background: var(--page); border: 1px solid var(--rule) }
@@ -312,4 +312,25 @@ main > section { margin-bottom: 1.875rem }
 @media(prefers-reduced-motion:reduce) {
   html { scroll-behavior: auto }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important }
+}
+
+.section-head h2 svg { width: .86em; height: .86em; margin-right: .32em; vertical-align: -.075em; color: var(--accent) }
+.section-head h2:has(svg) { background: none; padding-bottom: 0 }
+.paper-links a, .reel-controls button, .scholar-link {
+  border-color: color-mix(in srgb,var(--accent) 32%,var(--page));
+  transition: background-color .18s, border-color .18s;
+}
+.paper-links a { text-transform: none; letter-spacing: normal; border-radius: 6px; padding: 3px 9px }
+.paper-links a:hover, .reel-controls button:hover, .scholar-link:hover { border-color: var(--accent) }
+.film-shell { background: #131518; box-shadow: 0 6px 18px #1018201a, 0 1px 3px #10182020 }
+.film-sequence::before, .film-sequence::after { height: 4px; opacity: .75 }
+.film-card { background: linear-gradient(115deg,#282c32,#1b1e23); border-radius: 5px }
+.film-copy { border-top: 1px solid #ffffff14; transition: background-color .2s }
+.film-copy strong { display: flex; align-items: center; justify-content: space-between; gap: 4px }
+.film-copy strong::after { content: attr(data-frame); font: 500 .68rem/1 ui-monospace,monospace; color: #adb4bf; letter-spacing: .06em }
+.film-card:is(:hover,:focus-visible) .film-copy strong::after { color: #ffada9 }
+.demo-dialog .media-counter { font-variant-numeric: tabular-nums }
+@media (prefers-reduced-motion:no-preference) {
+  .demo-dialog[open] { animation: reveal-media .2s ease-out }
+  @keyframes reveal-media { from { opacity: 0; translate: 0 6px } }
 }

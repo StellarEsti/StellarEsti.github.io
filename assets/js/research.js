@@ -251,6 +251,13 @@
       player.load();
     }
   }
+  // Keep loop copies out of the lightbox sequence.
+  const projects = { slides: Array.from(strip.querySelectorAll('.film-card')) };
+  film.querySelectorAll('.film-sequence').forEach(sequence => {
+    sequence.querySelectorAll('.film-copy strong').forEach((title, index) => {
+      title.dataset.frame = String(index + 1).padStart(2, '0');
+    });
+  });
   let activeGallery;
   let activeIndex;
   const dialogPaging = pagination(dialog.id, stepDialog);
@@ -264,15 +271,15 @@
     dismissZoom();
     stopPreview();
     clearPlayer();
-    opener = link;
+    if (!dialog.open || !link.matches('.film-card')) opener = link;
     const paper = link.closest('.paper');
-    activeGallery = paper && galleries.get($('.paper-gallery', paper));
+    activeGallery = link.matches('.film-card') ? projects : paper && galleries.get($('.paper-gallery', paper));
     activeIndex = activeGallery?.slides.findIndex(slide => slide.href === link.href) ?? -1;
     if (activeIndex < 0) activeGallery = undefined;
     dialogPaging.hidden = !activeGallery;
     if (activeGallery) {
       $('.media-counter', dialogPaging).textContent = (activeIndex + 1) + ' / ' + activeGallery.slides.length;
-      activeGallery.select(activeIndex, true);
+      activeGallery.select?.(activeIndex, true);
     }
     const thumb = $('img', link) || (activeGallery && $('img', activeGallery.slides[activeIndex])) || (paper && $('img', paper));
     const isImage = link.hasAttribute('data-zoom');
